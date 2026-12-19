@@ -27,4 +27,4 @@
 - [x] Các luồng chính được gắn với kết quả demo đo được.
 - [x] Không chốt schema, endpoint hay thiết kế triển khai trong bản nháp.
 
-Sau quyết định B1-Q1, bốn mục về hành vi và kỳ vọng kiểm thử đã đạt ở cấp văn bản. Tính khả thi của luồng Google native còn là điểm chặn thiết kế. B1-O1 và B1-O2 là điều kiện vận hành theo mốc. Checklist này chỉ đánh giá đặc tả. Demo chức năng, OAuth callback thật và QA còn chờ kiểm chứng.
+Sau quyết định B1-Q1, bốn mục về hành vi và kỳ vọng kiểm thử đã đạt ở cấp văn bản. Hướng Google OIDC tại server đã được chọn. Khả năng khóa đường ghi trực tiếp và bảo đảm quyền sở hữu email nhất quán còn chờ kiểm chứng trên preview. B1-O1 và B1-O2 là điều kiện vận hành theo mốc. Checklist này chỉ đánh giá đặc tả. Demo chức năng, OAuth callback thật và QA còn chờ kiểm chứng.

@@ -2,7 +2,7 @@
 
 **Worktree** `cindy/fierce-borg` · **Baseline** `fe55873ae6c75fdf0f1861d2be75c71f68ad4b2a`
 
-**Ngày** 2026-12-20 · **Trạng thái** Bản nháp đã làm rõ hành vi, còn điểm chặn thiết kế Google và các mốc nghiệm thu.
+**Ngày** 2026-12-20 · **Trạng thái** Bản nháp đã làm rõ hành vi, đã chọn hướng Google OIDC phía server, còn điểm chặn về khả năng thực thi và các mốc nghiệm thu.
 
 **Đầu vào** Bước 1 trong 04, mục 2.1, 2.2, 4 và 5.7 trong 03, hiến pháp và các quyết định ngày 2026-12-19.
 
@@ -12,6 +12,8 @@
 
 - Q: B1 xử lý thế nào khi Google trả email đã dùng cho tài khoản thường? → A: Quang chốt giữ đăng nhập email và hoãn chức năng liên kết tài khoản. Từ chối lần đăng nhập Google trùng email, giữ nguyên danh tính hiện có và không cấp phiên Google.
 - Q: B1 kiểm chứng email và Google ở đâu? → A: Quang chốt dev local với hộp thư thử, preview HTTPS với Supabase thử và Google OAuth test users khi cấu hình được. Chỉ ghi đạt OAuth đầy đủ sau khi kiểm callback thật trên preview thử. Dữ liệu thật thuộc mốc trước khách thật.
+
+- Q: B1 giữ Google bằng hướng nào? → A: Quang chốt Google OIDC tại server ứng dụng, giữ Supabase Auth cho email và Admin seed. Ba luồng phải dùng chung quyền sở hữu email và áp dụng B1-Q1 trước khi cấp phiên.
 
 ## Kịch bản người dùng và kiểm thử
 
@@ -88,10 +90,9 @@ Khách duyệt dịch vụ và sản phẩm trên điện thoại. Demo độc l
 - **B3** sở hữu VietQR, webhook, đối soát, trạng thái cọc, cập nhật thời gian thực và thông báo Admin. Mua lẻ, thanh toán toàn phần và giao nhận thuộc 1.1. Gallery, feedback và nhắn tin thuộc B4. AI thuộc B6.
 - [Yêu cầu 03](../../03_app_requirements_and_content.md) · [Phạm vi Bước 1 trong 04](../../04_step_by_step_build_plan.md) · [Quyết định và mốc vận hành](../../docs/decisions.md) · [Hiến pháp](../../.specify/memory/constitution.md).
 
-## Điểm chặn thiết kế cho kế hoạch
+## Điều kiện chốt thiết kế triển khai
 
-- **B1-Q1 · Google OAuth** — Tài liệu Supabase mô tả tự liên kết danh tính OAuth theo email trùng. Phần cấu hình công khai chỉ ghi tùy chọn cho liên kết thủ công. Chưa xác nhận được tùy chọn được hỗ trợ để tắt tự liên kết ở luồng Google native. [Identity Linking](https://supabase.com/docs/guides/auth/auth-identity-linking) · [Auth Identities](https://supabase.com/docs/guides/auth/identities) · [General configuration](https://supabase.com/docs/guides/auth/general-configuration).
-- Kế hoạch phải xác minh có cơ chế được hỗ trợ chặn trước khi nhà cung cấp thay đổi danh tính hoặc cấp phiên. Việc từ chối ở ứng dụng sau khi tự liên kết đã xảy ra không đạt ca nghiệm thu. Nếu luồng Google native không bảo đảm ràng buộc B1-Q1, ghi điểm chặn cho Quang xử lý trước khi chốt thiết kế OAuth. Giữ nguyên các kiểm tra bảo vệ danh tính của nhà cung cấp.
+- **B1-Q1** — Hướng Google OIDC phía server đã được Quang chọn. Cần chứng minh tại preview rằng email, Google và Admin seed có chung quyền sở hữu email kể cả khi chạy đồng thời, các đường ghi trực tiếp Supabase được khóa hoặc giữ cùng ràng buộc, và luồng cấp email/xác minh/khôi phục vẫn hoạt động. Tài khoản email chưa xác minh giữ quyền sở hữu địa chỉ nhưng chưa có quyền dùng giỏ. Xem [bản thiết kế nháp](google-identity-design.md) để rà cách kiểm chứng. Kế hoạch triển khai còn chờ bằng chứng.
 
 ## Mốc kiểm chứng và NEED CONFIRM vận hành
 

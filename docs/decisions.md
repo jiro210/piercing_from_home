@@ -21,6 +21,10 @@ Ngày 2026-12-19, Quang duyệt các lựa chọn triển khai dưới đây và
 
 Test Mode của webhook giao dịch ngân hàng tách tài khoản thử, webhook và dữ liệu giao dịch giả. Token Test Mode chỉ dùng với API v2 Sandbox. Khả năng bật Test Mode phụ thuộc cấu hình công ty và quyền tài khoản. Tài liệu hướng dẫn gửi tới URL hoặc nhận cục bộ qua SePay CLI. CLI thiếu tùy chọn OAuth 2.0. Tài liệu webhook ngân hàng liệt kê HMAC-SHA256, API Key và OAuth 2.0. Bước 3 phải chốt và thử cơ chế xác thực theo cổng, loại webhook và môi trường thực tế. [Test Mode](https://docs.sepay.vn/test-mode.html) · [Tạo webhook test](https://developer.sepay.vn/vi/tien-ich-khac/test-mode/tao-webhook) · [Xác thực](https://developer.sepay.vn/vi/sepay-webhooks/xac-thuc)
 
+## B1-Q1 — Hướng xác thực Google
+
+Quang chốt giữ Google trong B1 qua Google OIDC tại server ứng dụng, giữ Supabase Auth cho email/mật khẩu và Admin seed. Khi email Google trùng tài khoản thường, giữ phương thức email và hoãn liên kết. Mọi luồng tạo tài khoản dùng cùng quyền sở hữu email, bao gồm email đang chờ xác minh. Quyết định chốt hướng thiết kế. Cách chặn các đường ghi trực tiếp và cấp email an toàn trên preview còn chờ chứng minh trước khi chốt kế hoạch triển khai. [Bản thiết kế nháp và tiêu chí preview](../specs/001-accounts-catalog-cart/google-identity-design.md).
+
 ## Mốc vận hành còn mở
 
 | Mốc | Việc cần xác nhận | Trạng thái |
