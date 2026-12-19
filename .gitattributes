@@ -1,0 +1,2 @@
+*.sh text eol=lf
+0[1-4]_*.md -text
