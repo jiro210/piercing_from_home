@@ -181,18 +181,22 @@ Các nhánh còn lại (đều lưu `raw_payload`, đều trả HTTP 200 **sau k
 | Trợ lý AI (1.1) | Ollama/llama.cpp hoặc API model, qua interface nhà cung cấp | **Vân** |
 | Bí mật & cấu hình | `.env` (không commit) | **Quang**, **Vân**, **Tài** |
 
-## 7. Thông tin Chủ dự án cần chốt (cột "Đề xuất" chỉ là gợi ý để Bước 0 chạy nhanh; **chưa chốt cho đến khi bạn tick**)
+## 7. Quyết định nền tảng và mốc vận hành
 
-| # | Mục cần chốt | Đề xuất mặc định | Chốt |
+Quang đã duyệt mục 1–8 ngày 2026-12-19 theo ủy quyền của Jiro. Các mục được đánh dấu áp dụng cho thiết kế và triển khai theo Bước 0 trong file 04. Xem [quyết định dự án](docs/decisions.md) để theo dõi các mốc còn mở.
+
+Trước khi thử với SePay, cần xác nhận quyền Test Mode, tài khoản thử và cơ chế xác thực thực tế. Domain production, liên kết ngân hàng, dữ liệu vận hành và chính sách áp dụng cho khách thật vẫn là **NEED CONFIRM** đến mốc tương ứng. Jiro tự thực hiện giao dịch nghiệm thu số tiền nhỏ trước Go-Live.
+
+| # | Mục | Nội dung | Trạng thái |
 | :--- | :--- | :--- | :--- |
-| 1 | Tech stack | Next.js full-stack TypeScript + PostgreSQL (một ngôn ngữ cho cả web và API) | [ ] |
-| 2 | Nơi chạy, domain, HTTPS | 1 VPS nhỏ + domain riêng; webhook dùng URL HTTPS công khai | [ ] |
-| 3 | Cổng webhook ngân hàng | SePay (có sandbox, nhiều kiểu xác thực) hoặc payOS | [ ] |
-| 4 | Phụ phí di chuyển | Bảng theo quận/phường (không cần Maps API ở MVP) | [ ] |
-| 5 | `%` cọc mặc định, phút chờ QR | 30%, 10 phút | [ ] |
-| 6 | Giờ làm việc, thời gian đệm di chuyển | Do bạn nhập | [ ] |
-| 7 | Chính sách hủy/hoàn cọc | Do bạn nhập (MVP hoàn thủ công) | [ ] |
-| 8 | Kênh thông báo Admin | Telegram bot hoặc email | [ ] |
-| 9 | Nội dung khai báo sức khỏe/độ tuổi/đồng ý/riêng tư | AI soạn nháp, **bạn duyệt** | [ ] |
-| 10 | Danh mục dịch vụ, sản phẩm, vật tư ban đầu | Do bạn nhập | [ ] |
-| 11 | (1.1) Cách chạy AI: máy/VPS local (RAM/VRAM) hay API có trần chi phí | Quyết ở Bước 6 | [ ] |
+| 1 | Tech stack | Next.js full-stack TypeScript, Supabase PostgreSQL/Auth/Realtime và Cloudflare R2 cho lưu trữ ảnh. | [x] Quang đã duyệt |
+| 2 | Nơi chạy, domain, HTTPS | Vercel để chạy ứng dụng. Thiết kế môi trường thử dùng URL preview HTTPS do Vercel cấp. Cấu hình domain production khi Go-Live. | [x] Quang đã duyệt |
+| 3 | Cổng webhook ngân hàng | VietQR và webhook giao dịch ngân hàng SePay. Dùng mock khi phát triển, dùng SePay Test Mode khi tài khoản thử đủ quyền. Chỉ liên kết tài khoản ngân hàng đúng môi trường sau này. | [x] Quang đã duyệt |
+| 4 | Phụ phí di chuyển | Admin cấu hình bảng phí theo khu vực. Chỉ nhận ca trong khu vực được bật. Dữ liệu vùng và giá demo dùng giá trị giả, cấu hình bên ngoài code. | [x] Quang đã duyệt |
+| 5 | Tỷ lệ cọc, thời hạn QR và xác nhận lịch | Mức cọc mặc định 30%, cửa sổ QR 10 phút, đều cấu hình được. Tính bằng số nguyên VND, làm tròn tiền cọc lên bội số 1.000 VND theo 03 §5.1. Mặc định Admin xác nhận lịch sau khi nhận cọc, có thể cấu hình tự xác nhận khi đủ điều kiện của đặc tả. | [x] Quang đã duyệt |
+| 6 | Giờ làm việc, thời gian đệm di chuyển | Giờ và đệm di chuyển do Admin thiết lập. Chưa cấu hình thì đóng lịch. Demo chỉ dùng giá trị giả. | [x] Quang đã duyệt |
+| 7 | Chính sách hủy/hoàn cọc | Mặc định demo MVP, khách hủy ít nhất 24 giờ trước giờ hẹn thì hoàn đủ cọc, dưới 24 giờ chuyển Admin xử lý. Admin hủy thì hoàn đủ cọc. Mọi khoản hoàn xử lý thủ công. | [x] Quang đã duyệt |
+| 8 | Kênh thông báo Admin | Admin nhận thông báo trong app và qua email. Email là kênh ngoài app. | [x] Quang đã duyệt |
+| 9 | Nội dung khai báo sức khỏe/độ tuổi/đồng ý/riêng tư | Soạn ở Bước liên quan. Người vận hành xác nhận trước khi công khai. | [ ] NEED CONFIRM |
+| 10 | Danh mục dịch vụ, sản phẩm, vật tư ban đầu | Demo dùng dữ liệu giả đã được duyệt. Nhập và xác nhận danh mục vận hành trước khi đón khách thật. | [ ] NEED CONFIRM cho danh mục thật |
+| 11 | Nơi chạy và ngân sách trợ lý AI | Phạm vi Phát hành 1.1 ở Bước 6 đã chốt. Môi trường chạy và ngân sách sẽ chốt ở Bước 6. | [ ] NEED CONFIRM cho nơi chạy/ngân sách |
