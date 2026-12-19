@@ -42,4 +42,4 @@ Hạn chế thu thập dữ liệu cá nhân và sức khỏe ở mức cần ch
 
 Yêu cầu trực tiếp mới nhất của Jiro có ưu tiên cao nhất. Các đặc tả, kế hoạch, hợp đồng, tác vụ và review phải tuân theo hiến pháp này. Quang ghi quyết định của Jiro trong `docs/decisions.md`, giữ `NEED CONFIRM` cho mục liên quan chưa chốt và ngừng giao triển khai phụ thuộc mục đó. Thay đổi hiến pháp cần ghi rõ lý do, tác động, phiên bản và sự duyệt của Jiro.
 
-**Version**: 1.0.0 | **Ratified**: PENDING (Jiro) | **Last Amended**: 2026-12-19
+**Version**: 1.0.0 | **Ratified**: 2026-12-19 (Quang, theo ủy quyền của Jiro) | **Last Amended**: 2026-12-19

@@ -39,15 +39,15 @@ Việc cần làm:
 
 **Checklist hoàn thành Bước 0:**
 - [ ] Cindy chạy Codex bằng gói ChatGPT Pro; `specify init ... --integration codex` thành công; gọi được `$speckit-<lệnh>`.
-- [ ] Mục 1–8 ở mục 7 file 03 đã được bạn tick (stack, hosting/domain, cổng webhook, phụ phí, % cọc + phút chờ, giờ làm việc, chính sách hủy, kênh thông báo).
-- [ ] `constitution.md` đủ nguyên tắc (a)–(g).
-- [ ] Cấu trúc thư mục đúng vùng sở hữu; có `.env.example`, `.gitignore`, `AGENTS.md`, `docs/handoffs/`, `docs/contracts/`.
+- [x] Quang đã chốt mục 1–8 ở mục 7 file 03 theo ủy quyền của Jiro. Các mốc vận hành thực tế còn mở trong `docs/decisions.md`.
+- [x] `constitution.md` đủ nguyên tắc (a)–(g), Quang đã duyệt theo ủy quyền của Jiro.
+- [x] Cấu trúc theo vùng sở hữu có `.env.example`, `.gitignore`, `AGENTS.md`, `docs/handoffs/` và `docs/contracts/`.
 - [ ] **Tài** xác nhận nền tảng đạt chuẩn → `[CONVERGED] Bước 0`.
 
 **Thành tựu đạt được (do **Quang** điền khi xong):**
-- *Trạng thái:* Chưa bắt đầu
-- *Đầu ra chính:* `[Quang ghi các file/cấu trúc đã tạo]`
-- *Quyết định đã chốt:* `[Quang tóm tắt stack, hosting, cổng thanh toán, mức dùng hạn mức]`
+- *Trạng thái:* Có ứng viên nền tảng chờ Tài kiểm lại. Chưa đóng Bước 0.
+- *Đầu ra chính:* Hiến pháp bảy nguyên tắc, AGENTS 14 dòng, scaffold Spec Kit v1.5.1 với 9 skill Codex được nhận diện, quyết định và handoff. Bằng chứng tooling ở `docs/b0-speckit-fixture.md`.
+- *Quyết định đã chốt:* Next.js/TypeScript, Vercel, Supabase, Cloudflare R2 và VietQR/SePay. Cấu hình demo và các mốc vận hành ghi trong `docs/decisions.md`. Chưa xác minh gói Codex của bốn vai.
 
 ## Bước 1 — Tài khoản, Google OAuth, Phân quyền Admin, Dịch vụ, Sản phẩm & Giỏ hàng gắn kèm lịch
 
