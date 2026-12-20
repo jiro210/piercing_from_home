@@ -39,6 +39,7 @@ export default function App() {
   const [selectedItem, setSelectedItem] = useState<CatalogItem | null>(null);
   const [cart, setCart] = useState<Record<string, CartEntry>>({});
   const catalogRef = useRef<HTMLDivElement>(null);
+  const hamburgerButtonRef = useRef<HTMLButtonElement>(null);
 
   const featuredServices = useMemo(
     () => DEMO_CATALOG.filter((item) => item.featured),
@@ -144,10 +145,13 @@ export default function App() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <button
+              ref={hamburgerButtonRef}
               type="button"
               onClick={() => setIsMenuOpen(true)}
               aria-label="Mở menu nhóm dịch vụ"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-line)] bg-white text-[#18181B] shadow-2xs transition hover:bg-stone-50 active:scale-95"
+              aria-expanded={isMenuOpen}
+              aria-haspopup="dialog"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-line)] bg-white text-[#18181B] shadow-2xs transition hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18181B] active:scale-95"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -494,6 +498,7 @@ export default function App() {
       <CategoryMenuDrawer
         open={isMenuOpen}
         activeGroup={activeGroup}
+        openerRef={hamburgerButtonRef}
         onClose={() => setIsMenuOpen(false)}
         onSelectGroup={handleSelectGroup}
       />

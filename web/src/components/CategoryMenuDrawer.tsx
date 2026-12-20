@@ -1,19 +1,96 @@
+import { useEffect, useRef } from 'react';
 import { ChevronRight, Sparkles, X } from 'lucide-react';
 import { MENU_GROUPS, type MenuGroupId } from '../data/demoCatalog';
 
 interface CategoryMenuDrawerProps {
   open: boolean;
   activeGroup: MenuGroupId;
+  openerRef?: React.RefObject<HTMLButtonElement | null>;
   onClose: () => void;
   onSelectGroup: (groupId: MenuGroupId) => void;
 }
 
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function CategoryMenuDrawer({
   open,
   activeGroup,
+  openerRef,
   onClose,
   onSelectGroup,
 }: CategoryMenuDrawerProps) {
+  const drawerRef = useRef<HTMLElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousActiveRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    previousActiveRef.current =
+      openerRef?.current ?? (document.activeElement as HTMLElement | null);
+
+    // Move focus inside the dialog on open
+    const focusTimer = window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        onClose();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const container = drawerRef.current;
+        if (!container) return;
+
+        const focusables = Array.from(
+          container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusables.length === 0) {
+          event.preventDefault();
+          return;
+        }
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (!active || !container.contains(active)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        } else if (event.shiftKey && active === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown, true);
+
+    return () => {
+      window.cancelAnimationFrame(focusTimer);
+      document.removeEventListener('keydown', handleKeyDown, true);
+      document.body.style.overflow = prevOverflow;
+
+      // Return focus to opener on every close path
+      const target = openerRef?.current ?? previousActiveRef.current;
+      window.requestAnimationFrame(() => {
+        target?.focus();
+      });
+    };
+  }, [open, onClose, openerRef]);
+
   if (!open) return null;
 
   const sections = ['Vị trí xỏ khuyên', 'Khuyên & Chăm sóc'] as const;
@@ -24,11 +101,13 @@ export function CategoryMenuDrawer({
       onClick={onClose}
     >
       <aside
+        ref={drawerRef}
         role="dialog"
         aria-modal="true"
         aria-label="Menu nhóm dịch vụ"
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="animate-pfh-drawer-left flex h-full w-[86vw] max-w-sm flex-col bg-[#F8F6F2] shadow-2xl"
+        className="animate-pfh-drawer-left flex h-full w-[86vw] max-w-sm flex-col bg-[#F8F6F2] shadow-2xl focus:outline-none"
       >
         <div className="flex items-center justify-between border-b border-[var(--color-line)] bg-white px-5 py-4">
           <div>
@@ -40,10 +119,11 @@ export function CategoryMenuDrawer({
             </p>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Đóng menu nhóm"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-line)] bg-white text-[#18181B] active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-line)] bg-white text-[#18181B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18181B] active:scale-95"
           >
             <X className="h-5 w-5" />
           </button>
@@ -66,7 +146,7 @@ export function CategoryMenuDrawer({
                           onSelectGroup(group.id);
                           onClose();
                         }}
-                        className={`flex min-h-[52px] w-full items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left transition active:scale-[0.99] ${
+                        className={`flex min-h-[52px] w-full items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18181B] active:scale-[0.99] ${
                           selected
                             ? 'border-[#18181B] bg-[#18181B] text-white'
                             : 'border-transparent bg-white text-[#18181B] hover:border-[var(--color-line)]'
