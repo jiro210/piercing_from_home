@@ -20,7 +20,7 @@ export function CategoryMenuDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex bg-black/45 backdrop-blur-[2px]"
+      className="animate-pfh-backdrop fixed inset-0 z-50 flex bg-black/45 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <aside
@@ -28,7 +28,7 @@ export function CategoryMenuDrawer({
         aria-modal="true"
         aria-label="Menu nhóm dịch vụ"
         onClick={(e) => e.stopPropagation()}
-        className="flex h-full w-[86vw] max-w-sm flex-col bg-[#F8F6F2] shadow-2xl"
+        className="animate-pfh-drawer-left flex h-full w-[86vw] max-w-sm flex-col bg-[#F8F6F2] shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-[var(--color-line)] bg-white px-5 py-4">
           <div>

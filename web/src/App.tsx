@@ -482,7 +482,7 @@ export default function App() {
                   {tab.label}
                 </span>
                 {active && (
-                  <span className="mt-0.5 h-0.5 w-6 rounded-full bg-[#18181B]" />
+                  <span className="animate-pfh-nav-indicator mt-0.5 h-0.5 w-6 rounded-full bg-[#18181B]" />
                 )}
               </button>
             );

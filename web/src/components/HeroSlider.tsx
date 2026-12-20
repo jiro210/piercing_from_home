@@ -48,8 +48,10 @@ export function HeroSlider({ slides, onSelectGroup }: HeroSliderProps) {
             src={slide.imageUrl}
             alt={slide.imageAlt}
             loading={i === 0 ? 'eager' : 'lazy'}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-              i === index ? 'opacity-100' : 'pointer-events-none opacity-0'
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
+              i === index
+                ? 'opacity-100 scale-[1.03]'
+                : 'pointer-events-none opacity-0 scale-100'
             }`}
           />
         ))}
@@ -126,6 +128,21 @@ export function HeroSlider({ slides, onSelectGroup }: HeroSliderProps) {
             />
           ))}
         </div>
+
+        {/* Auto-play progress line */}
+        {!prefersReducedMotion && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-0.5 bg-white/20"
+          >
+            <div
+              key={`${active.id}-${index}-${isPaused ? 'paused' : 'play'}`}
+              className={`h-full w-full bg-amber-200/90 ${
+                isPaused ? 'opacity-40' : 'animate-pfh-progress'
+              }`}
+            />
+          </div>
+        )}
       </div>
 
       {/* Mobile Dots Bar */}
