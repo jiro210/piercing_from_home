@@ -7,8 +7,11 @@ interface HeroSliderProps {
   onSelectGroup: (groupId: MenuGroupId) => void;
 }
 
+const SLIDE_DURATION_MS = 5200;
+
 export function HeroSlider({ slides, onSelectGroup }: HeroSliderProps) {
   const [index, setIndex] = useState(0);
+  const [cycleKey, setCycleKey] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -25,15 +28,20 @@ export function HeroSlider({ slides, onSelectGroup }: HeroSliderProps) {
 
   useEffect(() => {
     if (isPaused || prefersReducedMotion || slides.length <= 1) return;
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       setIndex((prev) => (prev + 1) % slides.length);
-    }, 5200);
-    return () => window.clearInterval(timer);
-  }, [isPaused, prefersReducedMotion, slides.length]);
+      setCycleKey((k) => k + 1);
+    }, SLIDE_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [cycleKey, index, isPaused, prefersReducedMotion, slides.length]);
 
   const active = slides[index];
-  const goPrev = () => setIndex((prev) => (prev - 1 + slides.length) % slides.length);
-  const goNext = () => setIndex((prev) => (prev + 1) % slides.length);
+  const goTo = (nextIndex: number) => {
+    setIndex(nextIndex);
+    setCycleKey((k) => k + 1);
+  };
+  const goPrev = () => goTo((index - 1 + slides.length) % slides.length);
+  const goNext = () => goTo((index + 1) % slides.length);
 
   return (
     <section
@@ -119,7 +127,7 @@ export function HeroSlider({ slides, onSelectGroup }: HeroSliderProps) {
             <button
               key={slide.id}
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => goTo(i)}
               aria-label={`Chuyển đến ảnh ${i + 1}: ${slide.title}`}
               aria-current={i === index}
               className={`h-2 rounded-full transition-all ${
@@ -129,14 +137,15 @@ export function HeroSlider({ slides, onSelectGroup }: HeroSliderProps) {
           ))}
         </div>
 
-        {/* Auto-play progress line */}
+        {/* Auto-play progress line synced with timeout cycleKey */}
         {!prefersReducedMotion && (
           <div
             aria-hidden="true"
             className="absolute inset-x-0 bottom-0 h-0.5 bg-white/20"
           >
             <div
-              key={`${active.id}-${index}-${isPaused ? 'paused' : 'play'}`}
+              key={`${active.id}-${cycleKey}-${isPaused ? 'paused' : 'play'}`}
+              style={{ animationDuration: `${SLIDE_DURATION_MS}ms` }}
               className={`h-full w-full bg-amber-200/90 ${
                 isPaused ? 'opacity-40' : 'animate-pfh-progress'
               }`}
@@ -156,7 +165,7 @@ export function HeroSlider({ slides, onSelectGroup }: HeroSliderProps) {
             <button
               key={slide.id}
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => goTo(i)}
               aria-label={`Chọn ảnh ${i + 1}`}
               className={`h-2 rounded-full transition-all ${
                 i === index ? 'w-5 bg-white' : 'w-2 bg-white/40'
