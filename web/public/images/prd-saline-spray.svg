@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2ece3"/>
+      <stop offset="100%" stop-color="#e5dcd0"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fdfcfa"/>
+      <stop offset="65%" stop-color="#f4f0e9"/>
+      <stop offset="100%" stop-color="#e0d8cc"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="485" rx="140" ry="22" fill="#cfc4b4" opacity="0.55"/>
+  <rect x="335" y="195" width="130" height="285" rx="28" fill="url(#bottle)" stroke="#d2c8ba" stroke-width="2"/>
+  <rect x="372" y="140" width="56" height="58" rx="8" fill="#18181b"/>
+  <rect x="364" y="120" width="72" height="26" rx="10" fill="#27272a"/>
+  <rect x="355" y="270" width="90" height="120" rx="8" fill="#f8f6f2" stroke="#dfd7ca" stroke-width="1.5"/>
+  <line x1="373" y1="308" x2="427" y2="308" stroke="#8c6d46" stroke-width="2"/>
+  <text x="400" y="336" font-family="Georgia, serif" font-size="22" fill="#18181b" text-anchor="middle" letter-spacing="2">0.9%</text>
+  <text x="400" y="360" font-family="sans-serif" font-size="11" fill="#52525b" text-anchor="middle" letter-spacing="3">SALINE</text>
+</svg>
