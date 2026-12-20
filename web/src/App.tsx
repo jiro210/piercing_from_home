@@ -36,6 +36,7 @@ export default function App() {
   const [activeGroup, setActiveGroup] = useState<MenuGroupId>('all');
   const [query, setQuery] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<CatalogItem | null>(null);
   const [cart, setCart] = useState<Record<string, CartEntry>>({});
   const catalogRef = useRef<HTMLDivElement>(null);
@@ -274,25 +275,116 @@ export default function App() {
                   </h2>
                 </div>
 
-                {/* Search */}
-                <div className="relative w-full lg:max-w-sm">
-                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
-                  <input
-                    type="search"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Tìm vị trí xỏ hoặc khuyên..."
-                    className="min-h-[44px] w-full rounded-full border border-[var(--color-line)] bg-white pl-10 pr-10 text-sm text-[#18181B] placeholder:text-stone-400 focus:border-[#18181B] focus:outline-none"
-                  />
-                  {query && (
-                    <button
-                      type="button"
-                      onClick={() => setQuery('')}
-                      aria-label="Xóa từ khóa tìm kiếm"
-                      className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-stone-500 hover:bg-stone-100"
+                {/* Expanding Search with animated suggestions (adapted from lucian-uxui-prompt #027, MIT) */}
+                <div className="relative z-20 w-full lg:max-w-sm">
+                  <div
+                    className={`relative transition-all duration-300 ${
+                      isSearchOpen ? 'scale-[1.01]' : ''
+                    }`}
+                  >
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
+                    <input
+                      type="search"
+                      value={query}
+                      onFocus={() => setIsSearchOpen(true)}
+                      onBlur={() => {
+                        window.setTimeout(() => setIsSearchOpen(false), 160);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          setIsSearchOpen(false);
+                          (e.target as HTMLInputElement).blur();
+                        }
+                      }}
+                      onChange={(e) => {
+                        setQuery(e.target.value);
+                        setIsSearchOpen(true);
+                      }}
+                      placeholder="Tìm vị trí xỏ hoặc khuyên..."
+                      aria-label="Tìm vị trí xỏ hoặc khuyên"
+                      aria-expanded={isSearchOpen}
+                      className={`min-h-[46px] w-full rounded-full border bg-white pl-10 pr-10 text-sm text-[#18181B] placeholder:text-stone-400 transition-all duration-300 focus:outline-none ${
+                        isSearchOpen
+                          ? 'border-[#18181B] shadow-[0_0_0_3px_rgba(24,24,27,0.08),0_14px_30px_-16px_rgba(24,24,27,0.35)]'
+                          : 'border-[var(--color-line)]'
+                      }`}
+                    />
+                    {query && (
+                      <button
+                        type="button"
+                        onClick={() => setQuery('')}
+                        aria-label="Xóa từ khóa tìm kiếm"
+                        className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-stone-500 hover:bg-stone-100"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+
+                  {isSearchOpen && (
+                    <div
+                      role="listbox"
+                      aria-label="Gợi ý tìm kiếm nhanh"
+                      className="animate-pfh-search-pop absolute inset-x-0 top-[54px] rounded-2xl border border-[var(--color-line)] bg-white p-2.5 shadow-[0_24px_48px_-24px_rgba(24,24,27,0.3)]"
                     >
-                      <X className="h-4 w-4" />
-                    </button>
+                      <p className="mb-1.5 px-2 text-[10px] font-semibold uppercase tracking-widest text-stone-400">
+                        {query.trim() ? 'Kết quả phù hợp' : 'Gợi ý nhanh'}
+                      </p>
+                      <div className="mb-2 flex flex-wrap gap-1.5 px-1">
+                        {['Lobe', 'Helix', 'Conch', 'Titanium'].map((chip) => (
+                          <button
+                            key={chip}
+                            type="button"
+                            onMouseDown={(e) => {
+                              e.preventDefault();
+                              setQuery(chip);
+                            }}
+                            className="rounded-full bg-[var(--color-bronze-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-bronze)] hover:bg-[#e7dccb]"
+                          >
+                            {chip}
+                          </button>
+                        ))}
+                      </div>
+                      {filteredItems.length === 0 ? (
+                        <p className="px-2 py-3 text-center text-xs text-stone-500">
+                          Không có mục khớp “{query.trim()}”
+                        </p>
+                      ) : (
+                        <ul className="max-h-56 space-y-1 overflow-y-auto">
+                          {filteredItems.slice(0, 4).map((item, idx) => (
+                            <li
+                              key={item.id}
+                              style={{ animationDelay: `${idx * 45}ms` }}
+                              className="animate-pfh-search-opt"
+                            >
+                              <button
+                                type="button"
+                                onMouseDown={(e) => {
+                                  e.preventDefault();
+                                  setSelectedItem(item);
+                                  setIsSearchOpen(false);
+                                }}
+                                className="flex w-full items-center gap-2.5 rounded-xl p-2 text-left transition hover:bg-[#F8F6F2]"
+                              >
+                                <img
+                                  src={item.imageUrl}
+                                  alt=""
+                                  className="h-9 w-9 shrink-0 rounded-lg object-cover"
+                                />
+                                <div className="min-w-0 flex-1">
+                                  <p className="truncate text-xs font-semibold text-[#18181B]">
+                                    {item.name}
+                                  </p>
+                                  <p className="truncate text-[11px] text-stone-500">
+                                    {item.positionTag} · {formatVnd(item.priceVnd)}
+                                  </p>
+                                </div>
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>

@@ -65,19 +65,34 @@ export function HeroSlider({ slides, onSelectGroup }: HeroSliderProps) {
         ))}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/15" />
 
-        {/* Content */}
-        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-10">
+        {/* Content with staggered entrance (adapted from lucian-uxui-prompt #216, MIT) */}
+        <div
+          key={`copy-${active.id}-${cycleKey}`}
+          className="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-10"
+        >
           <div className="max-w-xl">
-            <span className="inline-block rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-amber-100 backdrop-blur-sm">
+            <span
+              style={{ animationDelay: '60ms' }}
+              className="animate-pfh-hero-rise inline-block rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-amber-100 backdrop-blur-sm"
+            >
               {active.eyebrow}
             </span>
-            <h1 className="font-display mt-2.5 text-2xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">
+            <h1
+              style={{ animationDelay: '150ms' }}
+              className="animate-pfh-hero-rise font-display mt-2.5 text-2xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl"
+            >
               {active.title}
             </h1>
-            <p className="mt-2 hidden text-sm leading-relaxed text-stone-200 sm:block">
+            <p
+              style={{ animationDelay: '240ms' }}
+              className="animate-pfh-hero-rise mt-2 hidden text-sm leading-relaxed text-stone-200 sm:block"
+            >
               {active.description}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div
+              style={{ animationDelay: '320ms' }}
+              className="animate-pfh-hero-rise mt-4 flex flex-wrap items-center gap-2.5"
+            >
               <button
                 type="button"
                 onClick={() => onSelectGroup(active.targetGroup)}

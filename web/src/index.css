@@ -96,3 +96,53 @@
 .animate-pfh-nav-indicator {
   animation: pfh-nav-indicator 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Ported from Seokwoooo/lucian-uxui-prompt (MIT):
+ * - 216-hero-stagger-intro: staggered vertical entrance for hero copy
+ * - 027-expanding-search: animated suggestion popover & option reveal
+ */
+@keyframes pfh-hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pfh-search-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pfh-search-opt {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-pfh-hero-rise {
+  animation: pfh-hero-rise 680ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-pfh-search-pop {
+  transform-origin: top center;
+  animation: pfh-search-pop 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-pfh-search-opt {
+  animation: pfh-search-opt 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
