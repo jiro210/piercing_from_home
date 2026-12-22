@@ -1,5 +1,10 @@
 import { CheckCircle2, Clock, Plus, ShieldCheck, X } from 'lucide-react';
-import { formatVnd, type CatalogItem } from '../data/demoCatalog';
+import {
+  MATERIAL_NOTES,
+  SAFETY_PROCESS_STEPS,
+  formatVnd,
+  type CatalogItem,
+} from '../data/demoCatalog';
 
 interface ServiceDetailModalProps {
   item: CatalogItem | null;
@@ -102,13 +107,51 @@ export function ServiceDetailModal({
               ))}
             </ul>
           </div>
+
+          {/* Safety Process (from Aura Luxe content reference) */}
+          {item.category === 'service' && (
+            <div className="mt-5 rounded-2xl border border-[var(--color-line)] bg-[#F8F6F2] p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                Quy trình an toàn (tham khảo)
+              </p>
+              <ol className="mt-2.5 space-y-1.5 text-sm text-stone-700">
+                {SAFETY_PROCESS_STEPS.map((step, idx) => (
+                  <li key={step} className="flex items-start gap-2">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold text-[var(--color-bronze)] ring-1 ring-[var(--color-line)]">
+                      {idx + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {/* Material Guide (from Aura Luxe content reference) */}
+          {item.groupId === 'jewelry' && (
+            <div className="mt-5 rounded-2xl border border-[var(--color-line)] bg-[#F8F6F2] p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                Lưu ý chất liệu khuyên (tham khảo)
+              </p>
+              <ul className="mt-2.5 space-y-1.5 text-sm text-stone-700">
+                {MATERIAL_NOTES.map((mat) => (
+                  <li key={mat.name}>
+                    <span className="font-semibold text-[#18181B]">{mat.name}:</span>{' '}
+                    <span>{mat.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {/* Sticky Footer Action */}
         <div className="flex items-center justify-between gap-4 border-t border-[var(--color-line)] bg-white px-5 py-4 sm:px-7">
           <div>
             <span className="block text-[11px] text-stone-500">
-              Giá tham khảo (Demo B1)
+              {item.category === 'service'
+                ? 'Giá công xỏ (Demo B1 · chưa gồm khuyên)'
+                : 'Giá tham khảo (Demo B1)'}
             </span>
             <span className="text-lg font-bold text-[#18181B]">
               {formatVnd(item.priceVnd)}

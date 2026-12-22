@@ -233,6 +233,28 @@ export const DEMO_CATALOG: CatalogItem[] = [
   },
 ];
 
+export const SAFETY_PROCESS_STEPS = [
+  'Tư vấn vị trí và chọn khuyên phù hợp dáng tai / khuôn mặt',
+  'Sát khuẩn và đánh dấu vị trí để bạn duyệt trước khi xỏ',
+  'Sử dụng kim vô trùng dùng một lần, mở trực tiếp trước mặt bạn',
+  'Hướng dẫn chăm sóc sau xỏ và hẹn kiểm tra độ lành',
+] as const;
+
+export const MATERIAL_NOTES = [
+  {
+    name: 'Titanium ASTM F136',
+    note: 'Nhẹ, an toàn, phù hợp cho lỗ xỏ mới.',
+  },
+  {
+    name: 'Vàng 14K / 18K đặc',
+    note: 'Chọn vàng đặc; không dùng loại mạ cho lỗ xỏ mới.',
+  },
+  {
+    name: 'Bạc 925',
+    note: 'Chỉ nên đeo khi lỗ xỏ đã lành hẳn.',
+  },
+] as const;
+
 export function formatVnd(amount: number): string {
   return new Intl.NumberFormat('vi-VN', {
     style: 'currency',
