@@ -31,6 +31,10 @@ import {
 
 type BottomTab = 'home' | 'checkout' | 'messages' | 'profile';
 
+function normalizeSearch(text: string) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<BottomTab>('home');
   const [activeGroup, setActiveGroup] = useState<MenuGroupId>('all');
@@ -48,14 +52,14 @@ export default function App() {
   );
 
   const filteredItems = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearch(query.trim());
     return DEMO_CATALOG.filter((item) => {
       const matchGroup = activeGroup === 'all' || item.groupId === activeGroup;
       const matchQuery =
         !q ||
-        item.name.toLowerCase().includes(q) ||
-        item.subtitle.toLowerCase().includes(q) ||
-        item.positionTag.toLowerCase().includes(q);
+        [item.name, item.subtitle, item.positionTag, item.description].some((field) =>
+          normalizeSearch(field).includes(q),
+        );
       return matchGroup && matchQuery;
     });
   }, [activeGroup, query]);

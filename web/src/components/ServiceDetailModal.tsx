@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, Plus, ShieldCheck, X } from 'lucide-react';
+import { CheckCircle2, Clock, MapPin, Plus, X } from 'lucide-react';
 import { formatVnd, type CatalogItem } from '../data/demoCatalog';
 
 interface ServiceDetailModalProps {
@@ -74,18 +74,10 @@ export function ServiceDetailModal({
               <Clock className="h-4 w-4 shrink-0 text-[var(--color-bronze)]" />
               <span>{item.durationOrSpec}</span>
             </div>
-            {item.healingTime && (
-              <div className="flex items-center gap-2 text-stone-700">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--color-bronze)]" />
-                <span>Lành dự kiến: {item.healingTime}</span>
-              </div>
-            )}
-            {item.painLevel && (
-              <div className="flex items-center gap-2 text-stone-700">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--color-bronze)]" />
-                <span>Mức độ: {item.painLevel}</span>
-              </div>
-            )}
+            <div className="flex items-center gap-2 text-stone-700">
+              <MapPin className="h-4 w-4 shrink-0 text-[var(--color-bronze)]" />
+              <span>{item.positionTag}</span>
+            </div>
           </div>
 
           {/* Includes */}

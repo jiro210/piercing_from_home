@@ -35,8 +35,6 @@ export interface CatalogItem {
   subtitle: string;
   description: string;
   durationOrSpec: string;
-  healingTime?: string;
-  painLevel?: string;
   priceVnd: number;
   imageUrl: string;
   imageAlt: string;
@@ -116,22 +114,15 @@ export const DEMO_CATALOG: CatalogItem[] = [
     groupId: 'ear-lobe',
     name: 'Xỏ Dái Tai (Lobe)',
     positionTag: 'Dái tai',
-    subtitle: 'Kim y tế vô trùng 1 lần · Thao tác êm nhẹ tại nhà',
-    description:
-      'Lựa chọn khởi đầu lý tưởng cho cả người mới xỏ lần đầu lẫn khách muốn phối thêm lỗ thứ 2–3 dọc dái tai.',
+    subtitle: 'Dái tai · Phần mềm ở dưới cùng',
+    description: 'Lobe nằm ở phần thấp của tai. Ảnh minh họa giúp so một điểm nhấn đơn với cách phối nhiều điểm dọc dái tai.',
     durationOrSpec: '30 phút · Tại nhà',
-    healingTime: '6 – 8 tuần',
-    painLevel: 'Nhẹ (2/10)',
     priceVnd: 250000,
     imageUrl: '/images/svc-ear-lobe.jpg',
     imageAlt: 'Ảnh tham khảo cận cảnh xỏ dái tai Lobe tối giản',
     badge: 'Phổ biến',
     featured: true,
-    includes: [
-      'Kim xỏ y tế vô trùng dùng 1 lần',
-      'Khăn và dụng cụ sát khuẩn đóng gói riêng',
-      'Hướng dẫn chăm sóc chi tiết sau xỏ',
-    ],
+    includes: ['Vị trí: dái tai', 'Nhóm: tai · dái tai'],
   },
   {
     id: 'svc-helix',
@@ -139,22 +130,15 @@ export const DEMO_CATALOG: CatalogItem[] = [
     groupId: 'ear-cartilage',
     name: 'Xỏ Vành Tai (Helix)',
     positionTag: 'Vành tai',
-    subtitle: 'Tư vấn vị trí chuẩn dáng tai · Phối đẹp với khuyên vòng & nụ',
-    description:
-      'Vị trí sụn ngoài thanh lịch, dễ tạo điểm nhấn riêng biệt khi kết hợp cùng cụm khuyên dái tai.',
+    subtitle: 'Sụn vành tai · Viền ngoài phía trên',
+    description: 'Helix nằm trên viền sụn ngoài ở nửa trên tai, cao hơn cụm khuyên dái tai trong ảnh minh họa.',
     durationOrSpec: '35 phút · Tại nhà',
-    healingTime: '4 – 6 tháng',
-    painLevel: 'Vừa (4/10)',
     priceVnd: 320000,
     imageUrl: '/images/svc-ear-helix.jpg',
     imageAlt: 'Ảnh tham khảo cận cảnh xỏ vành tai Helix với khuyên phẳng',
     badge: 'Yêu thích',
     featured: true,
-    includes: [
-      'Đo và đánh dấu vị trí cân đối hai bên',
-      'Kim xỏ chuyên dụng cho mô sụn',
-      'Tư vấn lịch tái kiểm tra độ lành',
-    ],
+    includes: ['Vị trí: viền ngoài phía trên', 'Nhóm: tai · sụn tai'],
   },
   {
     id: 'svc-conch',
@@ -162,21 +146,14 @@ export const DEMO_CATALOG: CatalogItem[] = [
     groupId: 'ear-cartilage',
     name: 'Xỏ Sụn Trong (Conch)',
     positionTag: 'Sụn trong',
-    subtitle: 'Kỹ thuật viên nhiều kinh nghiệm · Hạn chế cọ xát tóc',
-    description:
-      'Nằm gọn trong hốc tai trong, vừa tinh tế khi đeo nụ đá nhỏ vừa ấn tượng khi chuyển sang vòng sau khi lành.',
+    subtitle: 'Sụn trong · Vùng lõm giữa tai',
+    description: 'Conch nằm trong vùng lõm giữa tai. Ảnh minh họa cho thấy vị trí sâu hơn so với Helix trên vành ngoài.',
     durationOrSpec: '40 phút · Tại nhà',
-    healingTime: '5 – 8 tháng',
-    painLevel: 'Vừa (5/10)',
     priceVnd: 380000,
     imageUrl: '/images/svc-ear-conch.jpg',
     imageAlt: 'Ảnh tham khảo cận cảnh xỏ sụn trong Conch',
     featured: true,
-    includes: [
-      'Tư vấn kích thước thanh khuyên phù hợp độ dày sụn',
-      'Vô trùng chuẩn studio ngay tại không gian của bạn',
-      'Theo dõi chăm sóc qua hộp thư',
-    ],
+    includes: ['Vị trí: hõm sụn giữa tai', 'Nhóm: tai · sụn tai'],
   },
   {
     id: 'svc-nose',
@@ -184,21 +161,14 @@ export const DEMO_CATALOG: CatalogItem[] = [
     groupId: 'face-nose',
     name: 'Xỏ Cánh Mũi (Nostril)',
     positionTag: 'Cánh mũi',
-    subtitle: 'Đo góc chuẩn khuôn mặt · Vô trùng tuyệt đối',
-    description:
-      'Thực hiện cẩn trọng theo đường cong cánh mũi giúp khuyên ôm sát tự nhiên, thanh thoát khi nhìn trực diện lẫn góc nghiêng.',
+    subtitle: 'Cánh mũi · Điểm nhấn bên mũi',
+    description: 'Nostril nằm ở một bên cánh mũi. Xem ảnh minh họa để hình dung vị trí điểm nhấn khi nhìn trực diện và nhìn nghiêng.',
     durationOrSpec: '35 phút · Tại nhà',
-    healingTime: '3 – 6 tháng',
-    painLevel: 'Vừa (4/10)',
     priceVnd: 350000,
     imageUrl: '/images/svc-nostril.jpg',
     imageAlt: 'Ảnh tham khảo cận cảnh xỏ cánh mũi Nostril tinh tế',
     featured: true,
-    includes: [
-      'Định vị tỉ lệ khuôn mặt trước khi xỏ',
-      'Kim y tế siêu bén giảm sưng đỏ',
-      'Hướng dẫn vệ sinh tránh kích ứng',
-    ],
+    includes: ['Vị trí: cánh mũi', 'Nhóm: mặt · mũi'],
   },
   {
     id: 'prd-titanium-stud',
@@ -206,15 +176,14 @@ export const DEMO_CATALOG: CatalogItem[] = [
     groupId: 'jewelry',
     name: 'Khuyên Titanium ASTM F136',
     positionTag: 'Khuyên gắn kèm',
-    subtitle: 'Ren trong an toàn cho lỗ mới · Không gỉ, không kích ứng',
-    description:
-      'Khuyên labret đế phẳng (flat-back) làm từ Titanium cấp độ cấy ghép ASTM F136, nhẹ và êm khi ngủ.',
+    subtitle: 'Khuyên gắn kèm · Nụ đế phẳng',
+    description: 'Mẫu khuyên labret đế phẳng với ren trong và thanh 1,2 mm. Danh mục mẫu ghi vật liệu là Titanium ASTM F136.',
     durationOrSpec: '1.2mm · Ren trong · Đế phẳng',
     priceVnd: 180000,
     imageUrl: '/images/prd-titanium-stud.jpg',
     imageAlt: 'Ảnh cận cảnh khuyên Titanium ASTM F136 đế phẳng',
     badge: 'Khuyên chuẩn',
-    includes: ['Chất liệu Titanium ASTM F136', 'Chiều dài thanh chọn theo vị trí xỏ'],
+    includes: ['Loại: khuyên labret đế phẳng', 'Vật liệu mẫu: Titanium ASTM F136'],
   },
   {
     id: 'prd-saline-spray',
@@ -222,14 +191,13 @@ export const DEMO_CATALOG: CatalogItem[] = [
     groupId: 'aftercare',
     name: 'Xịt Muối Sinh Lý Chăm Sóc',
     positionTag: 'Chăm sóc sau xỏ',
-    subtitle: 'Tia sương mịn giúp làm sạch dịu nhẹ hằng ngày',
-    description:
-      'Dung dịch nước muối sinh lý 0.9% vô trùng dạng xịt sương, giúp rửa trôi bụi bẩn mà không cần chạm tay trực tiếp.',
+    subtitle: 'Sản phẩm gắn kèm · Chai dạng xịt',
+    description: 'Mẫu chai 100 ml có vòi phun sương. Danh mục mẫu ghi thành phần là nước muối sinh lý 0,9%.',
     durationOrSpec: 'Chai 100ml · Vòi sương mịn',
     priceVnd: 95000,
     imageUrl: '/images/prd-saline-spray.svg',
     imageAlt: 'Chai xịt muối sinh lý chăm sóc lỗ xỏ tối giản',
-    includes: ['Nước muối sinh lý 0.9% vô trùng', 'Dùng được cho mọi vị trí xỏ'],
+    includes: ['Loại: dung dịch dạng xịt', 'Quy cách mẫu: chai 100 ml'],
   },
 ];
 
