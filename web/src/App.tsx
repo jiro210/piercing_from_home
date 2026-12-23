@@ -19,6 +19,7 @@ import {
   type CatalogItem,
   type MenuGroupId,
 } from './data/demoCatalog';
+import { BookingDemo } from './components/BookingDemo';
 import { HeroSlider } from './components/HeroSlider';
 import { CategoryMenuDrawer } from './components/CategoryMenuDrawer';
 import { ServiceDetailModal } from './components/ServiceDetailModal';
@@ -203,6 +204,8 @@ export default function App() {
           <div className="space-y-8 sm:space-y-12">
             {/* Hero Slider */}
             <HeroSlider slides={HERO_SLIDES} onSelectGroup={handleSelectGroup} />
+
+            <BookingDemo />
 
             {/* Featured Services Section */}
             <section aria-labelledby="featured-heading">
