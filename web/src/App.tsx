@@ -60,7 +60,7 @@ export default function App() {
       const groupName = groupLabel?.split(' (')[0] ?? '';
       const matchQuery =
         !q ||
-        [item.name, item.subtitle, item.positionTag, item.description, groupName].some((field) =>
+        [item.name, item.subtitle, item.positionTag, groupName].some((field) =>
           normalizeSearch(field).includes(q),
         );
       return matchGroup && matchQuery;
