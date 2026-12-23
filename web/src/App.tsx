@@ -44,6 +44,7 @@ export default function App() {
   const [selectedItem, setSelectedItem] = useState<CatalogItem | null>(null);
   const [cart, setCart] = useState<Record<string, CartEntry>>({});
   const catalogRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const hamburgerButtonRef = useRef<HTMLButtonElement>(null);
 
   const featuredServices = useMemo(
@@ -55,9 +56,11 @@ export default function App() {
     const q = normalizeSearch(query.trim());
     return DEMO_CATALOG.filter((item) => {
       const matchGroup = activeGroup === 'all' || item.groupId === activeGroup;
+      const groupLabel = MENU_GROUPS.find((group) => group.id === item.groupId)?.label;
+      const groupName = groupLabel?.split(' (')[0] ?? '';
       const matchQuery =
         !q ||
-        [item.name, item.subtitle, item.positionTag, item.description].some((field) =>
+        [item.name, item.subtitle, item.positionTag, item.description, groupName].some((field) =>
           normalizeSearch(field).includes(q),
         );
       return matchGroup && matchQuery;
@@ -280,7 +283,22 @@ export default function App() {
                 </div>
 
                 {/* Expanding Search with animated suggestions (adapted from lucian-uxui-prompt #027, MIT) */}
-                <div className="relative z-20 w-full lg:max-w-sm">
+                <div
+                  className="relative z-20 w-full lg:max-w-sm"
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                      setIsSearchOpen(false);
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Escape' && isSearchOpen) {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      searchInputRef.current?.focus();
+                      setIsSearchOpen(false);
+                    }
+                  }}
+                >
                   <div
                     className={`relative transition-all duration-300 ${
                       isSearchOpen ? 'scale-[1.01]' : ''
@@ -288,25 +306,18 @@ export default function App() {
                   >
                     <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
                     <input
+                      ref={searchInputRef}
                       type="search"
                       value={query}
                       onFocus={() => setIsSearchOpen(true)}
-                      onBlur={() => {
-                        window.setTimeout(() => setIsSearchOpen(false), 160);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Escape') {
-                          setIsSearchOpen(false);
-                          (e.target as HTMLInputElement).blur();
-                        }
-                      }}
+                      onClick={() => setIsSearchOpen(true)}
                       onChange={(e) => {
                         setQuery(e.target.value);
                         setIsSearchOpen(true);
                       }}
                       placeholder="Tìm vị trí xỏ hoặc khuyên..."
                       aria-label="Tìm vị trí xỏ hoặc khuyên"
-                      aria-expanded={isSearchOpen}
+                      aria-controls={isSearchOpen ? "catalog-search-suggestions" : undefined}
                       className={`min-h-[46px] w-full rounded-full border bg-white pl-10 pr-10 text-sm text-[#18181B] placeholder:text-stone-400 transition-all duration-300 focus:outline-none ${
                         isSearchOpen
                           ? 'border-[#18181B] shadow-[0_0_0_3px_rgba(24,24,27,0.08),0_14px_30px_-16px_rgba(24,24,27,0.35)]'
@@ -327,7 +338,8 @@ export default function App() {
 
                   {isSearchOpen && (
                     <div
-                      role="listbox"
+                      id="catalog-search-suggestions"
+                      role="region"
                       aria-label="Gợi ý tìm kiếm nhanh"
                       className="animate-pfh-search-pop absolute inset-x-0 top-[54px] rounded-2xl border border-[var(--color-line)] bg-white p-2.5 shadow-[0_24px_48px_-24px_rgba(24,24,27,0.3)]"
                     >
@@ -339,10 +351,7 @@ export default function App() {
                           <button
                             key={chip}
                             type="button"
-                            onMouseDown={(e) => {
-                              e.preventDefault();
-                              setQuery(chip);
-                            }}
+                            onClick={() => setQuery(chip)}
                             className="rounded-full bg-[var(--color-bronze-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-bronze)] hover:bg-[#e7dccb]"
                           >
                             {chip}
@@ -363,8 +372,7 @@ export default function App() {
                             >
                               <button
                                 type="button"
-                                onMouseDown={(e) => {
-                                  e.preventDefault();
+                                onClick={() => {
                                   setSelectedItem(item);
                                   setIsSearchOpen(false);
                                 }}
