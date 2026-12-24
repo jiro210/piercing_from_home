@@ -51,11 +51,16 @@ export default function App() {
     const q = query.trim().toLowerCase();
     return DEMO_CATALOG.filter((item) => {
       const matchGroup = activeGroup === 'all' || item.groupId === activeGroup;
+      const groupLabel =
+        MENU_GROUPS.find((g) => g.id === item.groupId)?.label.toLowerCase() ?? '';
       const matchQuery =
         !q ||
         item.name.toLowerCase().includes(q) ||
         item.subtitle.toLowerCase().includes(q) ||
-        item.positionTag.toLowerCase().includes(q);
+        item.description.toLowerCase().includes(q) ||
+        item.positionTag.toLowerCase().includes(q) ||
+        groupLabel.includes(q) ||
+        (item.keywords?.some((kw) => kw.toLowerCase().includes(q)) ?? false);
       return matchGroup && matchQuery;
     });
   }, [activeGroup, query]);
