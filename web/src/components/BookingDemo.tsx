@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { DEMO_CATALOG } from '../data/demoCatalog';
+import { DepositDemo } from './DepositDemo';
 
 const find = (id: string) => DEMO_CATALOG.find((i) => i.id === id);
 const nose = DEMO_CATALOG.find((i) => i.category === 'service' && i.groupId === 'face-nose');
@@ -13,7 +14,9 @@ const SPOTS: [string, number, string, number, number, string?][] = [
   ['Cánh mũi (Nostril)', nose?.priceVnd ?? 300000, '4–6 tháng', -1, -1, nose?.imageUrl],
 ];
 const AREAS: [string, number][] = [['Quận 1, 3, Phú Nhuận', 50000], ['Bình Thạnh, Tân Bình, Quận 10', 70000], ['Khu vực khác', 100000]];
-const CHECKS = ['Tôi đủ 18 tuổi hoặc có người giám hộ đi cùng', 'Tôi không bị rối loạn đông máu, dị ứng kim loại hay nhiễm trùng tại vị trí xỏ', 'Tôi đồng ý cho dùng thông tin này để sắp lịch'];
+const HEALTH = ['Dị ứng kim loại, latex hoặc thuốc tê', 'Rối loạn đông máu', 'Tiểu đường', 'Đang mang thai', 'Đang dùng thuốc'];
+const check = 'flex min-h-[44px] items-center gap-3';
+const box = 'size-5 shrink-0 accent-[#18181b]';
 const vnd = (n: number) => n.toLocaleString('vi-VN') + 'đ';
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
 const field = 'min-h-[44px] w-full rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm';
@@ -24,8 +27,11 @@ export function BookingDemo() {
   const [spot, setSpot] = useState(0);
   const [area, setArea] = useState(0);
   const [done, setDone] = useState('');
+  const [minor, setMinor] = useState(false);
+  const [flags, setFlags] = useState<string[]>([]);
   const [name, price, heal, , , img] = SPOTS[spot];
   const total = price + AREAS[area][1];
+  const deposit = Math.ceil((total * 30) / 100 / 1000) * 1000;
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setDone('PX' + String(Date.now()).slice(-6));
@@ -75,14 +81,20 @@ export function BookingDemo() {
           <input required className={field} type="date" min={today()} aria-label="Ngày hẹn" />
           <select className={field} aria-label="Giờ hẹn">{['09:00', '11:00', '14:00', '16:00', '18:00'].map((t) => <option key={t}>{t}</option>)}</select>
           <fieldset className="text-sm sm:col-span-2">
-            <legend className="font-semibold">Khai báo an toàn</legend>
-            {CHECKS.map((c) => <label key={c} className="flex min-h-[44px] items-center gap-3"><input required type="checkbox" className="size-5 shrink-0 accent-[#18181b]" />{c}</label>)}
+            <legend className="font-semibold">Khai báo an toàn (chọn nếu có)</legend>
+            {HEALTH.map((h) => <label key={h} className={check}><input type="checkbox" className={box} checked={flags.includes(h)} onChange={(e) => setFlags(e.target.checked ? [...flags, h] : flags.filter((x) => x !== h))} />{h}</label>)}
+            {flags.length > 0 && <p className="text-[var(--color-bronze)]">Chủ tiệm sẽ xem các mục này trước ca xỏ.</p>}
+            <label className={check}><input type="checkbox" className={box} checked={minor} onChange={(e) => setMinor(e.target.checked)} />Người được xỏ dưới 18 tuổi</label>
+            {minor && <input required className={field} placeholder="Họ tên người giám hộ" aria-label="Họ tên người giám hộ" />}
+            <label className={check}><input required type="checkbox" className={box} />{minor ? 'Người giám hộ đồng ý cho xỏ khuyên' : 'Tôi xác nhận đủ 18 tuổi'}</label>
+            <label className={check}><input required type="checkbox" className={box} />Tôi đồng ý cho dùng thông tin này để sắp lịch</label>
           </fieldset>
-          <p className="text-sm sm:col-span-2">{name} {vnd(price)} + đi lại {vnd(AREAS[area][1])} = <b>{vnd(total)}</b>. Cọc 30%: <b>{vnd(Math.round(total * 0.3))}</b></p>
-          <button type="submit" className="min-h-[48px] rounded-full bg-[#18181b] text-sm font-semibold text-white sm:col-span-2">Xem phiếu đặt lịch</button>
-          <p role="status" className="text-sm sm:col-span-2">{done && `Mã mẫu ${done}. Bản demo: chưa gửi lịch, chưa giữ chỗ và chưa thu cọc.`}</p>
+          <p className="text-sm text-stone-600 sm:col-span-2">Hủy trước giờ hẹn từ 24 giờ: hoàn đủ cọc. Dưới 24 giờ: chủ tiệm xem xét. Tiệm hủy: hoàn đủ cọc.</p>
+          <p className="text-sm sm:col-span-2">{name} {vnd(price)} + đi lại {vnd(AREAS[area][1])} = <b>{vnd(total)}</b>. Cọc 30%: <b>{vnd(deposit)}</b></p>
+          <button type="submit" className="min-h-[48px] rounded-full bg-[#18181b] text-sm font-semibold text-white sm:col-span-2">Tiếp tục đến thanh toán cọc</button>
         </form>
       </section>
+      {done && <DepositDemo key={done} code={done} amount={deposit} />}
     </div>
   );
 }
