@@ -4,7 +4,7 @@ const LABEL = { wait: 'CHỜ QUÉT MÃ', check: 'ĐANG KIỂM TRA BIẾN ĐỘNG
 const btn = 'min-h-[44px] rounded-full border border-[var(--color-line)] px-4 text-sm font-semibold';
 
 // Màn hình mô phỏng: chưa nối SePay, không có STK hay mã QR thật
-export function DepositDemo({ code, amount }: { code: string; amount: number }) {
+export function DepositDemo({ code, amount, onState }: { code: string; amount: number; onState: (s: string) => void }) {
   const [state, setState] = useState<keyof typeof LABEL>('wait');
   const [end] = useState(() => Date.now() + 10 * 60 * 1000);
   const [left, setLeft] = useState(600);
@@ -25,6 +25,9 @@ export function DepositDemo({ code, amount }: { code: string; amount: number }) 
     const id = setTimeout(() => setState('ok'), 2000);
     return () => clearTimeout(id);
   }, [state]);
+
+  // chỉ báo khi trạng thái đổi
+  useEffect(() => onState(state), [state]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const copy = (label: string, value: string) => navigator.clipboard?.writeText(value).then(() => setCopied(label), () => setCopied(''));
 
