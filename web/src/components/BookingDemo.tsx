@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { DEMO_CATALOG } from '../data/demoCatalog';
 import { DepositDemo } from './DepositDemo';
-import { ManageDemo, isActive, useBookings } from './ManageDemo';
+import { ManageDemo } from './ManageDemo';
+import { SERVICE_IDS, useOnline } from './online';
 
 const find = (id: string) => DEMO_CATALOG.find((i) => i.id === id);
 const nose = DEMO_CATALOG.find((i) => i.category === 'service' && i.groupId === 'face-nose');
@@ -29,26 +30,20 @@ export function BookingDemo() {
   const [area, setArea] = useState(0);
   const [done, setDone] = useState('');
   const [busy, setBusy] = useState(false);
-  const { list, add, patch } = useBookings();
+  const online = useOnline();
   const [minor, setMinor] = useState(false);
   const [flags, setFlags] = useState<string[]>([]);
   const [name, price, heal, , , img] = SPOTS[spot];
   const total = price + AREAS[area][1];
   const deposit = Math.ceil((total * 30) / 100 / 1000) * 1000;
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const get = (k: string) => String(data.get(k));
-    const start = `${get('date')}T${get('time')}:00+07:00`;
-    if (list.some((b) => b.start === start && isActive(b))) return setBusy(true);
-    const code = 'PX' + String(Date.now()).slice(-6);
-    add({ code, name: get('name'), phone: get('phone'), service: name, start, total, deposit, flags, holdUntil: Date.now() + 600000, status: 'AWAITING_DEPOSIT' });
-    setDone(code);
-  };
-  const onDeposit = (state: string) => {
-    if (list.find((b) => b.code === done)?.status !== 'AWAITING_DEPOSIT') return;
-    if (state === 'ok') patch(done, { status: 'DEPOSIT_PAID' });
-    if (state === 'expired') patch(done, { status: 'EXPIRED' });
+    const get = (k: string) => String(data.get(k) ?? '');
+    const health = minor ? [...flags, ('Dưới 18, giám hộ: ' + get('guardian')).slice(0, 80)] : flags;
+    setBusy(true);
+    setDone(await online.send({ serviceId: SERVICE_IDS[spot], zoneId: area + 1, name: get('name'), phone: get('phone'), address: get('address'), start: get('date') + 'T' + get('time') + ':00+07:00', health, consent: true }));
+    setBusy(false);
   };
   const pick = (i: number) => { setSpot(i); setDone(''); };
   return (
@@ -84,14 +79,14 @@ export function BookingDemo() {
       </section>
       <section className={card} aria-labelledby="booking-demo-heading">
         <h2 id="booking-demo-heading" className={title}>Đặt lịch tại nhà</h2>
-        <p className="mt-1 text-sm text-stone-600">Dữ liệu mẫu · Giá, phí và cọc chỉ để xem thử.</p>
-        <form onSubmit={submit} onChange={() => { setDone(''); setBusy(false); }} className="mt-3 grid gap-3 sm:grid-cols-2">
-          <input required name="name" className={field} placeholder="Họ tên (dữ liệu giả)" aria-label="Họ tên" />
+        <p className="mt-1 text-sm text-stone-600">Đang chạy thử: tiệm chưa nhận lịch thật, thanh toán cọc chưa mở. Vui lòng nhập dữ liệu giả.</p>
+        <form onSubmit={submit} onChange={() => { setDone(''); }} className="mt-3 grid gap-3 sm:grid-cols-2">
+          <input required maxLength={80} name="name" className={field} placeholder="Họ tên" aria-label="Họ tên" />
           <input required name="phone" className={field} type="tel" pattern="0[0-9]{9}" placeholder="Số điện thoại" aria-label="Số điện thoại" />
           <select className={field} aria-label="Khu vực" value={area} onChange={(e) => setArea(Number(e.target.value))}>
             {AREAS.map((a, i) => <option key={a[0]} value={i}>{a[0]} (+{vnd(a[1])})</option>)}
           </select>
-          <input required className={field} placeholder="Địa chỉ" aria-label="Địa chỉ" />
+          <input required name="address" maxLength={200} className={field} placeholder="Địa chỉ" aria-label="Địa chỉ" />
           <input required name="date" className={field} type="date" min={today()} aria-label="Ngày hẹn" />
           <select name="time" className={field} aria-label="Giờ hẹn">{['09:00', '11:00', '14:00', '16:00', '18:00'].map((t) => <option key={t}>{t}</option>)}</select>
           <fieldset className="text-sm sm:col-span-2">
@@ -99,18 +94,19 @@ export function BookingDemo() {
             {HEALTH.map((h) => <label key={h} className={check}><input type="checkbox" className={box} checked={flags.includes(h)} onChange={(e) => setFlags(e.target.checked ? [...flags, h] : flags.filter((x) => x !== h))} />{h}</label>)}
             {flags.length > 0 && <p className="text-[var(--color-bronze)]">Chủ tiệm sẽ xem các mục này trước ca xỏ.</p>}
             <label className={check}><input type="checkbox" className={box} checked={minor} onChange={(e) => setMinor(e.target.checked)} />Người được xỏ dưới 18 tuổi</label>
-            {minor && <input required className={field} placeholder="Họ tên người giám hộ" aria-label="Họ tên người giám hộ" />}
+            {minor && <input required name="guardian" className={field} placeholder="Họ tên người giám hộ" aria-label="Họ tên người giám hộ" />}
             <label className={check}><input required type="checkbox" className={box} />{minor ? 'Người giám hộ đồng ý cho xỏ khuyên' : 'Tôi xác nhận đủ 18 tuổi'}</label>
             <label className={check}><input required type="checkbox" className={box} />Tôi đồng ý cho dùng thông tin này để sắp lịch</label>
           </fieldset>
           <p className="text-sm text-stone-600 sm:col-span-2">Hủy trước giờ hẹn từ 24 giờ: hoàn đủ cọc. Dưới 24 giờ: chủ tiệm xem xét. Tiệm hủy: hoàn đủ cọc.</p>
           <p className="text-sm sm:col-span-2">{name} {vnd(price)} + đi lại {vnd(AREAS[area][1])} = <b>{vnd(total)}</b>. Cọc 30%: <b>{vnd(deposit)}</b></p>
-          {busy && <p role="alert" className="text-sm font-semibold text-red-700 sm:col-span-2">Giờ này đã có lịch, hãy chọn giờ khác.</p>}
-          <button type="submit" className="min-h-[48px] rounded-full bg-[#18181b] text-sm font-semibold text-white sm:col-span-2">Tiếp tục đến thanh toán cọc</button>
+          {online.error && <p role="alert" className="text-sm font-semibold text-red-700 sm:col-span-2">{online.error}</p>}
+          {!online.signedIn && <div className="sm:col-span-2"><p className="mb-2 text-sm">Đăng nhập Google để đặt lịch.</p><div ref={online.box} /></div>}
+          <button type="submit" disabled={!online.signedIn || busy} className="min-h-[48px] rounded-full bg-[#18181b] text-sm font-semibold text-white disabled:opacity-40 sm:col-span-2">Tiếp tục đến thanh toán cọc</button>
         </form>
       </section>
-      {done && <DepositDemo key={done} code={done} amount={deposit} onState={onDeposit} />}
-      <ManageDemo list={list} patch={patch} />
+      {done && <DepositDemo key={done} code={done} amount={deposit} onState={() => {}} />}
+      <ManageDemo list={online.list} patch={online.patch} isAdmin={online.admin} />
     </div>
   );
 }

@@ -37,7 +37,7 @@ export function CheckoutTab({
     <section className="mx-auto max-w-4xl">
       <div className="mb-5">
         <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-bronze)]">
-          Thanh toán · Chế độ xem trước Demo B1
+          Thanh toán
         </span>
         <h2 className="font-display mt-1 text-3xl font-semibold text-[#18181B]">
           Giỏ hàng & Tạm tính
@@ -52,7 +52,7 @@ export function CheckoutTab({
         <div className="rounded-3xl border border-dashed border-stone-300 bg-white p-10 text-center">
           <ShoppingBag className="mx-auto h-10 w-10 text-stone-300" />
           <p className="mt-3 text-base font-semibold text-[#18181B]">
-            Giỏ hàng demo đang trống
+            Giỏ hàng đang trống
           </p>
           <p className="mt-1 text-sm text-stone-500">
             Hãy quay lại Trang chủ để xem ảnh cận cảnh và thêm dịch vụ hoặc khuyên.
@@ -127,7 +127,7 @@ export function CheckoutTab({
           <div className="h-fit rounded-3xl border border-[var(--color-line)] bg-white p-5">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#18181B]">
               <CreditCard className="h-4 w-4 text-[var(--color-bronze)]" />
-              Tóm tắt tạm tính (Demo)
+              Tóm tắt tạm tính
             </div>
             <div className="mt-4 flex items-center justify-between border-b border-[var(--color-line)] pb-3 text-sm">
               <span className="text-stone-600">Tạm tính dịch vụ & khuyên</span>
@@ -150,7 +150,7 @@ export function CheckoutTab({
               onClick={onClear}
               className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-stone-300 bg-white text-xs font-semibold text-stone-700 hover:bg-stone-50 active:scale-95"
             >
-              Xóa toàn bộ giỏ demo
+              Xóa toàn bộ giỏ hàng
             </button>
           </div>
         </div>
@@ -164,7 +164,7 @@ export function MessagesTab() {
     <section className="mx-auto max-w-3xl">
       <div className="mb-5">
         <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-bronze)]">
-          Hộp thư · Trạng thái Demo B1
+          Hộp thư
         </span>
         <h2 className="font-display mt-1 text-3xl font-semibold text-[#18181B]">
           Nhắn tin tư vấn
@@ -182,7 +182,7 @@ export function MessagesTab() {
           </div>
           <div>
             <p className="text-sm font-semibold text-[#18181B]">
-              Studio Piercing From Home (Demo)
+              Studio Piercing From Home
             </p>
             <p className="text-xs text-stone-500">Chế độ xem trước — chưa gửi tin nhắn thật</p>
           </div>
@@ -212,7 +212,7 @@ export function ProfileTab() {
     <section className="mx-auto max-w-3xl">
       <div className="mb-5">
         <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-bronze)]">
-          Cá nhân · Khách chưa đăng nhập (Demo B1)
+          Cá nhân · Khách chưa đăng nhập
         </span>
         <h2 className="font-display mt-1 text-3xl font-semibold text-[#18181B]">
           Tài khoản của bạn
@@ -228,7 +228,7 @@ export function ProfileTab() {
             <div>
               <p className="text-base font-semibold text-[#18181B]">Khách xem trước</p>
               <p className="text-xs text-stone-500">
-                Độc lập Google / Supabase ở bản Demo B1
+                Đăng nhập chưa mở
               </p>
             </div>
           </div>

@@ -7,7 +7,6 @@ import {
   Minus,
   Plus,
   Search,
-  Sparkles,
   User,
   X,
 } from 'lucide-react';
@@ -173,13 +172,9 @@ export default function App() {
                 <span className="font-display truncate text-lg font-semibold tracking-tight text-[#18181B] sm:text-2xl">
                   Piercing From Home
                 </span>
-                <span className="hidden shrink-0 items-center gap-1 rounded-full bg-[var(--color-bronze-soft)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-bronze)] sm:inline-flex">
-                  <Sparkles className="h-3 w-3" />
-                  Demo B1
-                </span>
               </div>
               <p className="truncate text-[11px] text-stone-500">
-                Studio tại nhà · Độc lập Google/Supabase
+                Studio tại nhà
               </p>
             </button>
           </div>
@@ -187,10 +182,10 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab('checkout')}
-            aria-label="Đi tới tab Thanh toán và xem giỏ demo"
+            aria-label="Đi tới tab Thanh toán và xem giỏ hàng"
             className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[var(--color-line)] bg-white px-3.5 text-xs font-semibold text-[#18181B] shadow-2xs transition hover:bg-stone-50 active:scale-95"
           >
-            <span className="hidden sm:inline">Giỏ demo</span>
+            <span className="hidden sm:inline">Giỏ hàng</span>
             <span className="rounded-full bg-[#18181B] px-2 py-0.5 text-[11px] font-semibold text-white">
               {totalCount}
             </span>
@@ -275,7 +270,7 @@ export default function App() {
               <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-bronze)]">
-                    Danh mục Demo B1 · Ảnh minh họa dễ thay
+                    Danh mục dịch vụ
                   </p>
                   <h2
                     id="catalog-heading"
@@ -494,7 +489,7 @@ export default function App() {
                           <div className="mt-auto flex items-center justify-between gap-2 border-t border-stone-100 pt-3.5 mt-4">
                             <div>
                               <span className="block text-[10px] uppercase tracking-wider text-stone-400">
-                                Giá demo
+                                Giá
                               </span>
                               <span className="text-base font-bold text-[#18181B]">
                                 {formatVnd(item.priceVnd)}

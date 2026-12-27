@@ -73,7 +73,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     id: 'all',
     section: 'Vị trí xỏ khuyên',
     label: 'Tất cả dịch vụ & sản phẩm',
-    subtitle: 'Toàn bộ danh mục demo B1',
+    subtitle: 'Toàn bộ danh mục',
   },
   {
     id: 'ear-lobe',

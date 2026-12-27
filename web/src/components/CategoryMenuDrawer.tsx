@@ -115,7 +115,7 @@ export function CategoryMenuDrawer({
               Piercing From Home
             </p>
             <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-bronze)]">
-              Danh mục theo vị trí · Demo B1
+              Danh mục theo vị trí
             </p>
           </div>
           <button
@@ -182,8 +182,7 @@ export function CategoryMenuDrawer({
           <div className="flex items-start gap-2">
             <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-bronze)]" />
             <p className="leading-relaxed">
-              Bản <strong>Demo B1</strong> chỉ minh họa điều hướng và giỏ hàng mẫu.
-              Độc lập Google/Supabase, chưa tạo đơn hay thanh toán thật.
+              Thanh toán trực tuyến chưa mở.
             </p>
           </div>
         </div>

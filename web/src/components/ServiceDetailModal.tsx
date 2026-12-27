@@ -83,7 +83,7 @@ export function ServiceDetailModal({
           {/* Includes */}
           <div className="mt-5">
             <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-              Bao gồm trong gói (Demo)
+              Bao gồm trong gói
             </p>
             <ul className="mt-2.5 space-y-2">
               {item.includes.map((line) => (
@@ -100,7 +100,7 @@ export function ServiceDetailModal({
         <div className="flex items-center justify-between gap-4 border-t border-[var(--color-line)] bg-white px-5 py-4 sm:px-7">
           <div>
             <span className="block text-[11px] text-stone-500">
-              Giá tham khảo (Demo B1)
+              Giá tham khảo
             </span>
             <span className="text-lg font-bold text-[#18181B]">
               {formatVnd(item.priceVnd)}
@@ -115,7 +115,7 @@ export function ServiceDetailModal({
             className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#18181B] px-6 text-sm font-semibold text-white transition hover:bg-stone-800 active:scale-95"
           >
             <Plus className="h-4 w-4" />
-            {inCartQty > 0 ? `Thêm nữa (đang có ${inCartQty})` : 'Thêm vào giỏ demo'}
+            {inCartQty > 0 ? `Thêm nữa (đang có ${inCartQty})` : 'Thêm vào giỏ hàng'}
           </button>
         </div>
       </div>

@@ -27,7 +27,7 @@ export function useBookings() {
 const vnd = (n: number) => n.toLocaleString('vi-VN') + 'đ';
 const btn = 'min-h-[44px] rounded-full border border-[var(--color-line)] px-4 text-sm font-semibold';
 
-export function ManageDemo({ list, patch }: { list: Booking[]; patch: (code: string, p: Partial<Booking>) => void }) {
+export function ManageDemo({ list, patch, isAdmin }: { list: Booking[]; patch: (code: string, p: Partial<Booking>) => void; isAdmin: boolean }) {
   const [admin, setAdmin] = useState(false);
   const cancel = (b: Booking) => {
     const early = new Date(b.start).getTime() - Date.now() >= 24 * 3600 * 1000;
@@ -38,7 +38,7 @@ export function ManageDemo({ list, patch }: { list: Booking[]; patch: (code: str
   return (
     <section aria-label="Quản lý lịch" className="rounded-2xl border border-[var(--color-line)] bg-white p-4 sm:p-6">
       <div className="flex gap-2">
-        {['Lịch của tôi', 'Chủ tiệm (mô phỏng)'].map((t, i) => (
+        {['Lịch của tôi', ...(isAdmin ? ['Chủ tiệm'] : [])].map((t, i) => (
           <button key={t} type="button" aria-pressed={admin === !!i} onClick={() => setAdmin(!!i)} className={`${btn} ${admin === !!i ? 'bg-[#18181b] text-white' : ''}`}>{t}</button>
         ))}
       </div>
