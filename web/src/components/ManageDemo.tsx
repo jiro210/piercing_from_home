@@ -51,6 +51,7 @@ export function ManageDemo({ list, patch, isAdmin }: { list: Booking[]; patch: (
           {admin && <p>{b.name} · {b.phone}{b.flags.length > 0 && <b className="text-[var(--color-bronze)]"> · Lưu ý: {b.flags.join(', ')}</b>}</p>}
           {b.note && <p className="text-stone-600">{b.note}</p>}
           <div className="mt-2 flex flex-wrap gap-2">
+            {admin && (b.status === 'NEEDS_ADMIN_REVIEW' || b.status === 'AWAITING_DEPOSIT') && <button type="button" className={btn} onClick={() => patch(b.code, { status: 'DEPOSIT_PAID' })}>Đã nhận cọc</button>}
             {admin && b.status === 'DEPOSIT_PAID' && <button type="button" className={btn} onClick={() => patch(b.code, { status: 'CONFIRMED' })}>Xác nhận lịch</button>}
             {admin && b.status === 'CONFIRMED' && (
               <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); patch(b.code, { status: 'COMPLETED', actual: Number(new FormData(e.currentTarget).get('actual')) }); }}>

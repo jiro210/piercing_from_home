@@ -1,0 +1,23 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { sepay } from './sepay.js';
+const sql = new DatabaseSync(':memory:');
+sql.exec(`CREATE TABLE bookings (code TEXT PRIMARY KEY, status TEXT, deposit INTEGER, hold_until INTEGER, start_at INTEGER, end_at INTEGER, note TEXT);
+CREATE TABLE payments (provider_tx_id TEXT PRIMARY KEY, code TEXT, amount INTEGER, result TEXT, raw TEXT, created_at INTEGER);`);
+const stmt = (q, a = []) => ({ bind: (...v) => stmt(q, v), first: async () => sql.prepare(q).get(...a) ?? null, run: () => sql.prepare(q).run(...a) });
+const env = { DB: { prepare: (q) => stmt(q), batch: async (l) => l.map((s) => s.run()) }, SEPAY_API_KEY: 'k', PAY_ACCOUNT: '111' };
+const add = (code, hold, start) => sql.prepare('INSERT INTO bookings VALUES (?,?,?,?,?,?,NULL)').run(code, 'AWAITING_DEPOSIT', 90000, hold, start, start + 10);
+const send = (o, key = 'k') => sepay(new Request('https://x/webhook/sepay', { method: 'POST', headers: { authorization: 'Apikey ' + key }, body: JSON.stringify({ transferType: 'in', accountNumber: '111', transferAmount: 90000, ...o }) }), env);
+const row = (code) => sql.prepare('SELECT status FROM bookings WHERE code=?').get(code).status;
+test('đối soát', async () => {
+  const later = Date.now() + 60000;
+  add('PX00000001', later, 100); add('PX00000002', later, 200); add('PX00000003', 1, 300); add('PX00000004', later, 400);
+  assert.equal((await send({ id: 1, content: 'PX00000001' }, 'sai')).status, 401);
+  assert.equal(row('PX00000001'), 'AWAITING_DEPOSIT');
+  await send({ id: 2, content: 'ck px00000001 coc' }); assert.equal(row('PX00000001'), 'DEPOSIT_PAID');
+  await send({ id: 2, content: 'PX00000002' }); assert.equal(row('PX00000002'), 'AWAITING_DEPOSIT');
+  await send({ id: 3, content: 'PX00000002', transferAmount: 89000 }); assert.equal(row('PX00000002'), 'NEEDS_ADMIN_REVIEW');
+  await send({ id: 4, content: 'PX00000003' }); assert.equal(row('PX00000003'), 'NEEDS_ADMIN_REVIEW');
+  await send({ id: 5, content: 'PX00000004', accountNumber: '999' }); assert.equal(row('PX00000004'), 'AWAITING_DEPOSIT');
+});

@@ -1,3 +1,4 @@
+import { LoginBox } from './online';
 import {
   CalendarClock,
   CreditCard,
@@ -210,9 +211,10 @@ export function MessagesTab() {
 export function ProfileTab() {
   return (
     <section className="mx-auto max-w-3xl">
+      <LoginBox />
       <div className="mb-5">
         <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-bronze)]">
-          Cá nhân · Khách chưa đăng nhập
+          Cá nhân
         </span>
         <h2 className="font-display mt-1 text-3xl font-semibold text-[#18181B]">
           Tài khoản của bạn
@@ -228,7 +230,7 @@ export function ProfileTab() {
             <div>
               <p className="text-base font-semibold text-[#18181B]">Khách xem trước</p>
               <p className="text-xs text-stone-500">
-                Đăng nhập chưa mở
+                
               </p>
             </div>
           </div>

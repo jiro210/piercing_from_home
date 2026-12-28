@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Booking } from './ManageDemo';
 
-const API = 'https://piercing-api.akatsukijiro04.workers.dev';
+export const API = 'https://piercing-api.akatsukijiro04.workers.dev';
 const CLIENT_ID = '959455903904-r4sbh8pkco5g5p6tbo35b653rq5ui7hr.apps.googleusercontent.com';
 // cùng thứ tự với SPOTS trong BookingDemo
-export const SERVICE_IDS = ['svc-lobe-basic', 'svc-helix', 'svc-conch', 'svc-flat', 'svc-rook', 'svc-daith', 'svc-tragus', 'svc-nose'];
-const NAMES = ['Dái tai (Lobe)', 'Vành tai (Helix)', 'Lòng tai (Conch)', 'Flat', 'Rook', 'Daith', 'Tragus', 'Cánh mũi (Nostril)'];
+export const SERVICE_IDS = ['svc-lobe-basic', 'svc-helix', 'svc-conch', 'svc-flat', 'svc-rook', 'svc-daith', 'svc-tragus', 'svc-nose', 'svc-upper-lobe', 'svc-forward-helix', 'svc-industrial', 'svc-septum', 'svc-lip', 'svc-eyebrow', 'svc-navel', 'svc-tongue'];
+const NAMES = ['Dái tai (Lobe)', 'Vành tai (Helix)', 'Lòng tai (Conch)', 'Flat', 'Rook', 'Daith', 'Tragus', 'Cánh mũi (Nostril)', 'Trên dái tai (Upper Lobe)', 'Forward Helix', 'Industrial', 'Septum', 'Môi', 'Chân mày', 'Rốn', 'Lưỡi'];
 const MSG: Record<string, string> = { SLOT_TAKEN: 'Giờ này đã có lịch, hãy chọn giờ khác.', BAD_TOKEN: 'Phiên đăng nhập hết hạn, hãy tải lại trang và đăng nhập lại.', TOO_MANY_HOLDS: 'Bạn đang giữ 2 lịch chưa cọc, hãy hủy bớt.', BAD_PHONE: 'Số điện thoại chưa đúng.' };
 let saved = ''; // chỉ giữ trong bộ nhớ, tải lại trang phải đăng nhập lại
 
@@ -59,5 +59,16 @@ export function useOnline() {
     const cancel = p.status === 'CANCELLED' || p.status === 'NEEDS_ADMIN_REVIEW';
     call(`/bookings/${code}/${cancel ? 'cancel' : 'status'}`, cancel ? {} : { status: p.status, actual: p.actual }).then(load).catch(fail);
   };
-  return { signedIn: !!token, list, admin, error, box, send, patch };
+  const claim = (code: string) => { call(`/bookings/${code}/claim`, {}).then(load).catch(fail); };
+  return { claim, signedIn: !!token, list, admin, error, box, send, patch };
+}
+
+export function LoginBox() {
+  const o = useOnline();
+  return (
+    <div className="my-3 rounded-2xl border border-[var(--color-line)] bg-white p-4 text-sm">
+      {o.signedIn ? <p>Bạn đã đăng nhập bằng Google{o.admin ? ' (chủ tiệm)' : ''}. Xem lịch ở trang chủ, mục “Lịch của tôi”.</p> : <><p className="mb-2 font-semibold">Đăng nhập hoặc đăng ký bằng Google</p><div ref={o.box} /></>}
+      {o.error && <p role="alert" className="text-red-700">{o.error}</p>}
+    </div>
+  );
 }

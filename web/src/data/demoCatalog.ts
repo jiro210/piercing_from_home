@@ -1,3 +1,4 @@
+import { moreCatalog } from './moreCatalog';
 export type CatalogCategory = 'service' | 'product';
 
 export type MenuGroupId =
@@ -208,3 +209,5 @@ export function formatVnd(amount: number): string {
     maximumFractionDigits: 0,
   }).format(amount);
 }
+
+DEMO_CATALOG.push(...moreCatalog(DEMO_CATALOG));

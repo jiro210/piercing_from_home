@@ -14,11 +14,20 @@ const SPOTS: [string, number, string, number, number, string?][] = [
   ['Flat', 350000, '6–12 tháng', 80, 52], ['Rook', 350000, '6–12 tháng', 108, 90],
   ['Daith', 350000, '6–12 tháng', 112, 126], ['Tragus', 320000, '6–12 tháng', 140, 158],
   ['Cánh mũi (Nostril)', nose?.priceVnd ?? 300000, '4–6 tháng', -1, -1, nose?.imageUrl],
+  ['Trên dái tai (Upper Lobe)', 250000, '6–8 tuần', -1, -1],
+  ['Forward Helix', 350000, '6–12 tháng', -1, -1],
+  ['Industrial', 450000, '6–12 tháng', -1, -1],
+  ['Septum', 400000, '6–8 tuần', -1, -1],
+  ['Môi', 350000, '6–8 tuần', -1, -1],
+  ['Chân mày', 350000, '6–8 tuần', -1, -1],
+  ['Rốn', 400000, '6–12 tháng', -1, -1],
+  ['Lưỡi', 400000, '4–8 tuần', -1, -1],
 ];
 const AREAS: [string, number][] = [['Quận 1, 3, Phú Nhuận', 50000], ['Bình Thạnh, Tân Bình, Quận 10', 70000], ['Khu vực khác', 100000]];
 const HEALTH = ['Dị ứng kim loại, latex hoặc thuốc tê', 'Rối loạn đông máu', 'Tiểu đường', 'Đang mang thai', 'Đang dùng thuốc'];
 const check = 'flex min-h-[44px] items-center gap-3';
 const box = 'size-5 shrink-0 accent-[#18181b]';
+const plain = (v: string) => v.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
 const vnd = (n: number) => n.toLocaleString('vi-VN') + 'đ';
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
 const field = 'min-h-[44px] w-full rounded-xl border border-[var(--color-line)] bg-white px-3 text-sm';
@@ -31,6 +40,7 @@ export function BookingDemo() {
   const [done, setDone] = useState('');
   const [busy, setBusy] = useState(false);
   const online = useOnline();
+  const [q, setQ] = useState('');
   const [minor, setMinor] = useState(false);
   const [flags, setFlags] = useState<string[]>([]);
   const [name, price, heal, , , img] = SPOTS[spot];
@@ -65,7 +75,8 @@ export function BookingDemo() {
             ))}
           </svg>
           <div className="flex flex-wrap content-start gap-2">
-            {SPOTS.map((s, i) => (
+            <input className={field} placeholder="Tìm vị trí: helix, rốn, môi…" aria-label="Tìm vị trí" value={q} onChange={(e) => setQ(e.target.value)} />
+            {SPOTS.map((s, i) => plain(s[0]).includes(plain(q)) && (
               <button type="button" key={s[0]} aria-pressed={i === spot} onClick={() => pick(i)} className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold ${i === spot ? 'border-[#18181b] bg-[#18181b] text-white' : 'border-[var(--color-line)]'}`}>{s[0]}</button>
             ))}
           </div>
@@ -105,7 +116,7 @@ export function BookingDemo() {
           <button type="submit" disabled={!online.signedIn || busy} className="min-h-[48px] rounded-full bg-[#18181b] text-sm font-semibold text-white disabled:opacity-40 sm:col-span-2">Tiếp tục đến thanh toán cọc</button>
         </form>
       </section>
-      {done && <DepositDemo key={done} code={done} amount={deposit} onState={() => {}} />}
+      {done && <DepositDemo key={done} code={done} amount={deposit} onClaim={() => online.claim(done)} />}
       <ManageDemo list={online.list} patch={online.patch} isAdmin={online.admin} />
     </div>
   );
