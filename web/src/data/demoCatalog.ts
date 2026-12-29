@@ -1,4 +1,4 @@
-import { moreCatalog } from './moreCatalog';
+import { moreCatalog, placeholder } from './moreCatalog';
 export type CatalogCategory = 'service' | 'product';
 
 export type MenuGroupId =
@@ -212,4 +212,5 @@ export function formatVnd(amount: number): string {
 
 DEMO_CATALOG.push(...moreCatalog(DEMO_CATALOG));
 DEMO_CATALOG.forEach((i) => { if (['svc-lip', 'svc-eyebrow', 'svc-navel', 'svc-tongue', 'prd-navel', 'prd-navel-ball', 'prd-tongue'].includes(i.id)) i.groupId = 'body'; });
-MENU_GROUPS.splice(4, 0, { ...MENU_GROUPS[3], id: 'body', label: 'Môi, rốn, lưỡi, mày' });
+MENU_GROUPS.splice(4, 0, { ...MENU_GROUPS[3], id: 'body', label: 'Môi, rốn, lưỡi, mày', subtitle: 'Vị trí ngoài tai, tư vấn kỹ trước khi xỏ' });
+DEMO_CATALOG.forEach((i) => { if (i.imageUrl.endsWith('.svg')) i.imageUrl = placeholder(i.name); });

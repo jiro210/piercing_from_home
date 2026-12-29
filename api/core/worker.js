@@ -1,3 +1,4 @@
+import { gallery } from './gallery.js';
 import { sepay, notify } from './sepay.js';
 import { community } from './community.js';
 import { inventory } from './inventory.js';
@@ -53,10 +54,12 @@ async function route(req, env) {
     const z = await db.prepare('SELECT * FROM zones WHERE id=? AND active=1').bind(Number(body.zoneId)).first();
     const start = Date.parse(body.start);
     if (!s || !z || !(start > now) || body.consent !== true) throw [400, 'BAD_INPUT'];
+    const hour = new Date(start + 7 * HOUR).getUTCHours(); // giờ Việt Nam
+    if (hour < 8 || hour > 19 || start - now > 90 * 24 * HOUR) throw [400, 'BAD_TIME'];
     const phone = text(body.phone, 10);
     if (!/^0\d{9}$/.test(phone)) throw [400, 'BAD_PHONE'];
     const health = JSON.stringify(Array.isArray(body.health) ? body.health.slice(0, 10).map((h) => text(h, 80)) : []);
-    const open = await db.prepare("SELECT COUNT(*) AS n FROM bookings WHERE user_id=? AND status='AWAITING_DEPOSIT'").bind(me.id).first();
+    const open = await db.prepare("SELECT COUNT(*) AS n FROM bookings WHERE user_id=? AND status IN ('AWAITING_DEPOSIT','NEEDS_ADMIN_REVIEW')").bind(me.id).first();
     if (open.n >= 2) throw [429, 'TOO_MANY_HOLDS'];
     const code = 'PX' + crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase();
     const end = start + s.minutes * 60000;
@@ -105,6 +108,8 @@ export default {
     const ok = /^https:\/\/piercing-from-home-dem[a-z0-9-]*\.vercel\.app$/.test(origin) || origin === 'http://localhost:5173' || origin === 'https://piercing.jiro.id.vn';
     const headers = ok ? { 'access-control-allow-origin': origin, 'access-control-allow-headers': 'authorization,content-type', vary: 'origin' } : {};
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+    const photo = await gallery(req, env, user, headers);
+    if (photo) return photo;
     try {
       return Response.json(await route(req, env), { headers });
     } catch (e) {

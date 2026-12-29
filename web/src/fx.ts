@@ -51,3 +51,8 @@ if (!calm && 'IntersectionObserver' in window) {
   scan();
 }
 wake();
+
+const bar = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'progress' }));
+const up = document.body.appendChild(Object.assign(document.createElement('button'), { className: 'up', textContent: '↑', type: 'button', ariaLabel: 'Lên đầu trang' }));
+up.onclick = () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+addEventListener('scroll', () => { bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; up.classList.toggle('show', scrollY > 500); }, { passive: true });

@@ -165,3 +165,8 @@ main article:hover::after { opacity: 1; }
 .fly { position: fixed; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #a16207; z-index: 60; pointer-events: none; }
 body.idle [data-book] { animation: nudge 1.6s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(-4px); box-shadow: 0 8px 20px rgb(161 98 7 / .35); } }
+
+@media (min-width: 1024px) { nav[aria-label="Điều hướng chính"] { display: none; } }
+.progress { position: fixed; inset: 0 0 auto; height: 2px; background: #7c6a58; transform: scaleX(0); transform-origin: left; z-index: 70; }
+.up { position: fixed; right: 14px; bottom: 88px; width: 44px; height: 44px; border-radius: 50%; background: #18181bcc; color: #fff; z-index: 40; opacity: 0; pointer-events: none; transition: opacity .25s; } .up.show { opacity: 1; pointer-events: auto; }
+main img { background: #ece7de; }

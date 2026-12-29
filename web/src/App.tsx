@@ -1,3 +1,5 @@
+import { Trust, HomeSections, Footer, tabFromPath, useRoute } from './components/Sections';
+import { Gallery, Info } from './components/Pages';
 import { TopBar } from './components/TopBar';
 import './fx';
 import { useMemo, useRef, useState } from 'react';
@@ -31,14 +33,16 @@ import {
   type CartEntry,
 } from './components/TabViews';
 
-type BottomTab = 'home' | 'booking' | 'checkout' | 'messages' | 'profile';
+type BottomTab = 'home' | 'booking' | 'gallery' | 'info' | 'checkout' | 'messages' | 'profile';
 
 function normalizeSearch(text: string) {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<BottomTab>('home');
+  const [activeTab, setActiveTab] = useState<BottomTab>(() => tabFromPath<BottomTab>());
+  useRoute(activeTab, setActiveTab);
+  const [limit, setLimit] = useState(8);
   const [activeGroup, setActiveGroup] = useState<MenuGroupId>('all');
   const [query, setQuery] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -203,6 +207,7 @@ export default function App() {
           <div className="space-y-8 sm:space-y-12">
             {/* Hero Slider */}
             <HeroSlider slides={HERO_SLIDES} onSelectGroup={handleSelectGroup} />
+            <Trust />
 
 
             {/* Featured Services Section */}
@@ -446,7 +451,7 @@ export default function App() {
               ) : (
                 <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                   <span data-catalog className="absolute" />
-                  {filteredItems.map((item) => {
+                  {filteredItems.slice(0, limit).map((item) => {
                     const inCartQty = cart[item.id]?.quantity ?? 0;
                     return (
                       <li
@@ -545,6 +550,9 @@ export default function App() {
 
         {activeTab === 'booking' && <BookingDemo />}
 
+        {activeTab === 'gallery' && <Gallery onBook={() => setActiveTab('booking')} />}
+        {activeTab === 'info' && <Info />}
+
         {activeTab === 'checkout' && (
           <CheckoutTab
             entries={cartEntries}
@@ -559,6 +567,9 @@ export default function App() {
         {activeTab === 'messages' && <MessagesTab />}
 
         {activeTab === 'profile' && <ProfileTab />}
+        {activeTab === 'home' && limit < filteredItems.length && <button type="button" className="mx-auto mt-4 block min-h-[44px] rounded-full border border-[#18181b] px-6 text-sm font-semibold" onClick={() => setLimit(limit + 8)}>Xem thêm ({filteredItems.length - limit})</button>}
+        {activeTab === 'home' && <HomeSections />}
+        <Footer />
       </main>
 
       {/* Fixed Bottom Navigation — exactly 4 items, usable on PC & mobile */}

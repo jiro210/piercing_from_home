@@ -79,3 +79,5 @@ export const authFetch = async (path: string, body?: object) => {
   if (!res.ok) throw new Error(data.error);
   return data;
 };
+
+export const authHeader = (): Record<string, string> => (saved ? { authorization: 'Bearer ' + saved } : {});

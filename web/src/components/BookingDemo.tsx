@@ -106,9 +106,11 @@ export function BookingDemo() {
             <legend className="font-semibold">Khai báo an toàn (chọn nếu có)</legend>
             {HEALTH.map((h) => <label key={h} className={check}><input type="checkbox" className={box} checked={flags.includes(h)} onChange={(e) => setFlags(e.target.checked ? [...flags, h] : flags.filter((x) => x !== h))} />{h}</label>)}
             {flags.length > 0 && <p className="text-[var(--color-bronze)]">Chủ tiệm sẽ xem các mục này trước ca xỏ.</p>}
-            <label className={check}><input type="checkbox" className={box} checked={minor} onChange={(e) => setMinor(e.target.checked)} />Người được xỏ dưới 18 tuổi</label>
-            {minor && <input required name="guardian" className={field} placeholder="Họ tên người giám hộ" aria-label="Họ tên người giám hộ" />}
-            <label className={check}><input required type="checkbox" className={box} />{minor ? 'Người giám hộ đồng ý cho xỏ khuyên' : 'Tôi xác nhận đủ 18 tuổi'}</label>
+            <div role="radiogroup" aria-label="Độ tuổi" className="flex flex-wrap gap-x-6">
+              <label className={check}><input required type="radio" name="age" className={box} onChange={() => setMinor(false)} />Đủ 18 tuổi</label>
+              <label className={check}><input type="radio" name="age" className={box} onChange={() => setMinor(true)} />Dưới 18 tuổi</label>
+            </div>
+            {minor && <div className="rounded-xl bg-[var(--color-bronze-soft)] p-3"><input required name="guardian" className={field} placeholder="Họ tên người giám hộ" aria-label="Họ tên người giám hộ" /><label className={check}><input required type="checkbox" className={box} />Người giám hộ đồng ý và có mặt khi xỏ</label></div>}
             <label className={check}><input required type="checkbox" className={box} />Tôi đồng ý cho dùng thông tin này để sắp lịch</label>
           </fieldset>
           <p className="text-sm text-stone-600 sm:col-span-2">Hủy trước giờ hẹn từ 24 giờ: hoàn đủ cọc. Dưới 24 giờ: chủ tiệm xem xét. Tiệm hủy: hoàn đủ cọc.</p>

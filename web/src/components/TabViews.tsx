@@ -139,12 +139,10 @@ export function CheckoutTab({
             <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-950">
               <strong className="flex items-center gap-1.5">
                 <Lock className="h-3.5 w-3.5" />
-                Khóa thanh toán thật ở bản B1
+                Thanh toán trực tuyến chưa mở
               </strong>
               <p className="mt-1 text-amber-900/90">
-                VietQR, % tiền cọc và STK ngân hàng sẽ chỉ lấy từ contract API thật ở bước
-                triển khai tiếp theo.
-              </p>
+                Đặt lịch để xem số tiền cọc. Tiệm xác nhận trước khi bạn chuyển khoản.</p>
             </div>
             <button
               type="button"
