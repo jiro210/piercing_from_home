@@ -1,0 +1,20 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { inventory } from './inventory.js';
+const sql = new DatabaseSync(':memory:');
+sql.exec("CREATE TABLE bookings (code TEXT, status TEXT); INSERT INTO bookings VALUES ('A','COMPLETED'),('B','CONFIRMED');" + readFileSync(new URL("../../db/d1/0003_consumables.sql", import.meta.url), "utf8"));
+const stmt = (q, a = []) => ({ bind: (...v) => stmt(q, v), all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => ({ meta: sql.prepare(q).run(...a) }) });
+const env = { DB: { prepare: (q) => stmt(q) } };
+const call = (path, admin, body) => inventory(new Request('https://x' + path, { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body) }), env, path, async () => ({ admin })).catch((e) => e[0]);
+const stock = () => sql.prepare('SELECT stock FROM consumables WHERE id=1').get().stock;
+test('kho', async () => {
+  assert.equal(await call('/inventory', false), 403);
+  await call('/inventory', true, { id: 1, qty: 3 });
+  assert.equal(await call('/inventory/use', true, { id: 1, qty: 4, code: 'A' }), 409);
+  assert.equal(await call('/inventory/use', true, { id: 1, qty: 1, code: 'B' }), 409);
+  await call('/inventory/use', true, { id: 1, qty: 2, code: 'A' });
+  assert.equal(await call('/inventory/use', true, { id: 1, qty: 1, code: 'A' }), 409);
+  assert.equal(stock(), 1);
+});

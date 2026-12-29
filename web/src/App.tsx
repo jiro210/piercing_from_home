@@ -1,3 +1,5 @@
+import { TopBar } from './components/TopBar';
+import './fx';
 import { useMemo, useRef, useState } from 'react';
 import {
   CreditCard,
@@ -29,7 +31,7 @@ import {
   type CartEntry,
 } from './components/TabViews';
 
-type BottomTab = 'home' | 'checkout' | 'messages' | 'profile';
+type BottomTab = 'home' | 'booking' | 'checkout' | 'messages' | 'profile';
 
 function normalizeSearch(text: string) {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
@@ -82,6 +84,7 @@ export default function App() {
   );
 
   const addToCart = (item: CatalogItem) => {
+    window.dispatchEvent(new CustomEvent('pfh:cart', { detail: item.name }));
     setCart((prev) => {
       const existing = prev[item.id];
       return {
@@ -191,6 +194,7 @@ export default function App() {
             </span>
           </button>
         </div>
+        <TopBar tab={activeTab} group={activeGroup} onTab={setActiveTab} onGroup={handleSelectGroup} />
       </header>
 
       {/* Main Content */}
@@ -200,7 +204,6 @@ export default function App() {
             {/* Hero Slider */}
             <HeroSlider slides={HERO_SLIDES} onSelectGroup={handleSelectGroup} />
 
-            <BookingDemo />
 
             {/* Featured Services Section */}
             <section aria-labelledby="featured-heading">
@@ -442,6 +445,7 @@ export default function App() {
                 </div>
               ) : (
                 <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  <span data-catalog className="absolute" />
                   {filteredItems.map((item) => {
                     const inCartQty = cart[item.id]?.quantity ?? 0;
                     return (
@@ -538,6 +542,8 @@ export default function App() {
             </section>
           </div>
         )}
+
+        {activeTab === 'booking' && <BookingDemo />}
 
         {activeTab === 'checkout' && (
           <CheckoutTab

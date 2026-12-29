@@ -1,0 +1,23 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { community } from './community.js';
+const sql = new DatabaseSync(':memory:');
+sql.exec(`CREATE TABLE feedback (id INTEGER PRIMARY KEY, user_id TEXT, name TEXT, rating INTEGER, text TEXT, status TEXT, created_at INTEGER);
+CREATE TABLE messages (id INTEGER PRIMARY KEY, user_id TEXT, email TEXT, from_admin INTEGER, text TEXT, created_at INTEGER);`);
+const stmt = (q, a = []) => ({ bind: (...v) => stmt(q, v), first: async () => sql.prepare(q).get(...a) ?? null, all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => sql.prepare(q).run(...a) });
+const env = { DB: { prepare: (q) => stmt(q) } };
+const user = async (req) => { const id = req.headers.get('authorization'); if (!id) throw [401]; return { id, email: id + '@x', admin: id === 'boss' }; };
+const call = (path, who, body) => community(new Request('https://x' + path, { method: body ? 'POST' : 'GET', headers: who ? { authorization: who } : {}, body: body && JSON.stringify(body) }), env, path, user).catch((e) => e[0]);
+test('phân quyền', async () => {
+  await call('/feedback', 'a', { name: 'A', rating: 5, text: 'ok' });
+  assert.equal((await call('/feedback')).items.length, 0);
+  assert.equal(await call('/feedback/1', 'a', { status: 'APPROVED' }), 403);
+  await call('/feedback/1', 'boss', { status: 'APPROVED' });
+  assert.equal((await call('/feedback')).items.length, 1);
+  await call('/messages', 'a', { text: 'hi' });
+  await call('/messages', 'b', { text: 'x', to: 'a' });
+  await call('/messages', 'boss', { text: 'chào', to: 'a' });
+  assert.deepEqual((await call('/messages', 'a')).items.map((m) => m.text), ['hi', 'chào']);
+  assert.equal(await call('/messages'), 401);
+});

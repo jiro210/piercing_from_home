@@ -36,7 +36,7 @@ export function useOnline() {
     if (saved) { load().catch(fail); return; }
     const start = () => {
       const google = (window as unknown as { google: Google }).google;
-      google.accounts.id.initialize({ client_id: CLIENT_ID, callback: (r: { credential: string }) => { saved = r.credential; setToken(saved); setError(''); load().catch(fail); } });
+      google.accounts.id.initialize({ client_id: CLIENT_ID, callback: (r: { credential: string }) => { saved = r.credential; window.dispatchEvent(new Event('pfh:login')); setToken(saved); setError(''); load().catch(fail); } });
       if (box.current) google.accounts.id.renderButton(box.current, { theme: 'outline', size: 'large', locale: 'vi' });
     };
     const script = document.createElement('script');
@@ -72,3 +72,10 @@ export function LoginBox() {
     </div>
   );
 }
+
+export const authFetch = async (path: string, body?: object) => {
+  const res = await fetch(API + path, { method: body ? 'POST' : 'GET', headers: saved ? { authorization: 'Bearer ' + saved } : {}, body: body && JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error);
+  return data;
+};

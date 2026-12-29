@@ -25,7 +25,13 @@ export function DepositDemo({ code, amount, onClaim }: { code: string; amount: n
           <img className="mx-auto my-3 w-64" alt="Mã VietQR đặt cọc" src={`https://img.vietqr.io/image/${encodeURIComponent(pay.bank)}-${encodeURIComponent(pay.account)}-compact2.png?amount=${amount}&addInfo=${code}&accountName=${encodeURIComponent(pay.holder)}`} />
           <p>{pay.bank} · <b>{pay.account}</b> · {pay.holder}</p>
         </>
-      ) : !pay && <p className="my-3">Tiệm chưa mở thanh toán trực tuyến, đừng chuyển tiền.</p>}
+      ) : !pay && (
+        <div className="my-3">
+          <div aria-hidden="true" className="mx-auto size-40 rounded-lg border-8 border-white opacity-60" style={{ background: 'repeating-conic-gradient(#18181b 0 25%, #fff 0 50%) 0 0 / 16px 16px' }} />
+          <p className="font-bold">MÃ QR MẪU · không quét, không chuyển tiền</p>
+          <p>Ngân hàng mẫu · 0000000000 · TEN TIEM</p>
+        </div>
+      )}
       <p>Tiền cọc <b>{amount.toLocaleString('vi-VN')}đ</b> · Nội dung <b>{code}</b></p>
       {pay && left > 0 && (
         <div className="mt-3 flex flex-wrap justify-center gap-2">

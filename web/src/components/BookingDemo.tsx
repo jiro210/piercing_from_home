@@ -1,3 +1,5 @@
+import { Inventory } from './Inventory';
+import { Reviews } from './community';
 import { useState, type FormEvent } from 'react';
 import { DEMO_CATALOG } from '../data/demoCatalog';
 import { DepositDemo } from './DepositDemo';
@@ -118,6 +120,8 @@ export function BookingDemo() {
       </section>
       {done && <DepositDemo key={done} code={done} amount={deposit} onClaim={() => online.claim(done)} />}
       <ManageDemo list={online.list} patch={online.patch} isAdmin={online.admin} />
+      {online.admin && <Inventory done={online.list.filter((b) => b.status === 'COMPLETED').map((b) => b.code)} />}
+      <Reviews signedIn={online.signedIn} admin={online.admin} />
     </div>
   );
 }

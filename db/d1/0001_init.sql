@@ -1,0 +1,6 @@
+CREATE TABLE services (id TEXT PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL CHECK (price >= 0), minutes INTEGER NOT NULL DEFAULT 45, active INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE zones (id INTEGER PRIMARY KEY, name TEXT NOT NULL, fee INTEGER NOT NULL CHECK (fee >= 0), active INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE bookings (code TEXT PRIMARY KEY, user_id TEXT NOT NULL, email TEXT NOT NULL, service_id TEXT NOT NULL REFERENCES services, zone_id INTEGER NOT NULL REFERENCES zones, name TEXT NOT NULL, phone TEXT NOT NULL, address TEXT NOT NULL, health TEXT NOT NULL DEFAULT '[]', start_at INTEGER NOT NULL, end_at INTEGER NOT NULL, total INTEGER NOT NULL, deposit INTEGER NOT NULL, actual INTEGER, note TEXT, hold_until INTEGER NOT NULL, status TEXT NOT NULL CHECK (status IN ('AWAITING_DEPOSIT','DEPOSIT_PAID','CONFIRMED','COMPLETED','CANCELLED','EXPIRED','NEEDS_ADMIN_REVIEW')));
+CREATE INDEX bookings_time ON bookings (start_at, end_at);
+INSERT INTO services (id,name,price) VALUES ('svc-lobe-basic','Xỏ Dái Tai (Lobe)',250000),('svc-helix','Xỏ Vành Tai (Helix)',320000),('svc-conch','Xỏ Sụn Trong (Conch)',380000),('svc-nose','Xỏ Cánh Mũi (Nostril)',350000);
+INSERT INTO zones (id,name,fee) VALUES (1,'Quận 1, 3, Phú Nhuận',50000),(2,'Bình Thạnh, Tân Bình, Quận 10',70000),(3,'Khu vực khác',100000);

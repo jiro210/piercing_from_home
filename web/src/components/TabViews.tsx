@@ -1,9 +1,9 @@
+import { Chat } from './community';
 import { LoginBox } from './online';
 import {
   CalendarClock,
   CreditCard,
   Lock,
-  MessageSquare,
   Minus,
   Plus,
   ShoppingBag,
@@ -161,51 +161,7 @@ export function CheckoutTab({
 }
 
 export function MessagesTab() {
-  return (
-    <section className="mx-auto max-w-3xl">
-      <div className="mb-5">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-bronze)]">
-          Hộp thư
-        </span>
-        <h2 className="font-display mt-1 text-3xl font-semibold text-[#18181B]">
-          Nhắn tin tư vấn
-        </h2>
-        <p className="mt-1 text-sm text-stone-600">
-          Kênh trao đổi trực tiếp với thợ xỏ sẽ hoạt động sau khi kết nối tài khoản và hệ thống
-          hộp thư thật.
-        </p>
-      </div>
-
-      <div className="overflow-hidden rounded-3xl border border-[var(--color-line)] bg-white">
-        <div className="flex items-center gap-3 border-b border-[var(--color-line)] bg-[#F8F6F2] px-5 py-3.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#18181B] text-white">
-            <MessageSquare className="h-4 w-4" />
-          </div>
-          <div>
-            <p className="text-sm font-semibold text-[#18181B]">
-              Studio Piercing From Home
-            </p>
-            <p className="text-xs text-stone-500">Chế độ xem trước — chưa gửi tin nhắn thật</p>
-          </div>
-        </div>
-
-        <div className="space-y-3 p-5 text-sm">
-          <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#F8F6F2] px-4 py-3 text-stone-800">
-            Xin chào! Khi bản chính thức mở, bạn có thể gửi ảnh dáng tai để thợ xỏ tư vấn vị
-            trí Helix, Conch hoặc kích thước khuyên phù hợp ngay tại đây.
-          </div>
-          <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#18181B] px-4 py-3 text-white">
-            Tin nhắn mẫu: Mình muốn xem gợi ý phối 2 lỗ dái tai và 1 lỗ Helix tại nhà.
-          </div>
-        </div>
-
-        <div className="border-t border-[var(--color-line)] bg-stone-50 px-5 py-3.5 text-xs text-stone-500">
-          Ghi chú biên: Ô nhập và gửi tin nhắn bị vô hiệu hóa trong bản B1 để không phát sinh
-          dữ liệu giả lên backend.
-        </div>
-      </div>
-    </section>
-  );
+  return <Chat />;
 }
 
 export function ProfileTab() {
