@@ -170,3 +170,7 @@ body.idle [data-book] { animation: nudge 1.6s ease-in-out infinite; }
 .progress { position: fixed; inset: 0 0 auto; height: 2px; background: #7c6a58; transform: scaleX(0); transform-origin: left; z-index: 70; }
 .up { position: fixed; right: 14px; bottom: 88px; width: 44px; height: 44px; border-radius: 50%; background: #18181bcc; color: #fff; z-index: 40; opacity: 0; pointer-events: none; transition: opacity .25s; } .up.show { opacity: 1; pointer-events: auto; }
 main img { background: #ece7de; }
+
+main li.rounded-3xl::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(220px circle at var(--mx) var(--my), rgb(214 199 178 / .35), transparent 70%); }
+main li.rounded-3xl:hover::after { opacity: 1; }
+.zoom { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgb(0 0 0 / .85); } .zoom img { max-width: 94vw; max-height: 90vh; border-radius: 12px; }

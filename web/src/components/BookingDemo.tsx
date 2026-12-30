@@ -1,3 +1,4 @@
+import { ShopByHole } from './Extras';
 import { Inventory } from './Inventory';
 import { Reviews } from './community';
 import { useState, type FormEvent } from 'react';
@@ -42,6 +43,8 @@ export function BookingDemo() {
   const [done, setDone] = useState('');
   const [busy, setBusy] = useState(false);
   const online = useOnline();
+  const [tone, setTone] = useState('#ffffff');
+  const [dots, setDots] = useState(true);
   const [q, setQ] = useState('');
   const [minor, setMinor] = useState(false);
   const [flags, setFlags] = useState<string[]>([]);
@@ -70,13 +73,17 @@ export function BookingDemo() {
       <section className={card} aria-labelledby="spot-heading">
         <h2 id="spot-heading" className={title}>Chọn vị trí xỏ</h2>
         <div className="mt-3 grid gap-4 md:grid-cols-[180px_1fr_1fr]">
-          <svg viewBox="0 0 180 260" className="mx-auto w-44" aria-hidden="true">
+          <svg viewBox="0 0 180 260" className="mx-auto w-44 rounded-xl" style={{ background: tone }} aria-hidden="true">
             <path d="M160 60C140 0 30-5 20 110C15 190 60 215 80 245C100 275 150 250 135 215M135 72C120 30 45 30 42 110C42 150 55 170 68 185M125 105C85 75 65 130 80 165C90 185 120 165 130 195" fill="none" stroke="#8c6d46" strokeWidth="2" />
-            {SPOTS.map((s, i) => s[3] >= 0 && (
+            {SPOTS.map((s, i) => s[3] >= 0 && (dots || i === spot) && (
               <circle key={s[0]} cx={s[3]} cy={s[4]} r={i === spot ? 11 : 8} fill={i === spot ? '#18181b' : '#d6c7b2'} className="cursor-pointer" onClick={() => pick(i)} />
             ))}
           </svg>
           <div className="flex flex-wrap content-start gap-2">
+            <div className="flex w-full items-center gap-2 text-sm">Tông da
+              {['#f7dcc4', '#e0ac85', '#a9714b'].map((c) => <button type="button" key={c} aria-label={'Tông da ' + c} aria-pressed={tone === c} onClick={() => setTone(c)} className={`size-11 rounded-full border-2 ${tone === c ? 'border-[#18181b]' : 'border-white'}`} style={{ background: c }} />)}
+              <button type="button" className="ml-auto min-h-[44px] underline" onClick={() => setDots(!dots)}>{dots ? 'Ẩn các điểm khác' : 'Hiện tất cả điểm'}</button>
+            </div>
             <input className={field} placeholder="Tìm vị trí: helix, rốn, môi…" aria-label="Tìm vị trí" value={q} onChange={(e) => setQ(e.target.value)} />
             {SPOTS.map((s, i) => plain(s[0]).includes(plain(q)) && (
               <button type="button" key={s[0]} aria-pressed={i === spot} onClick={() => pick(i)} className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold ${i === spot ? 'border-[#18181b] bg-[#18181b] text-white' : 'border-[var(--color-line)]'}`}>{s[0]}</button>
@@ -87,6 +94,7 @@ export function BookingDemo() {
             <p className="font-display text-xl font-semibold">{name}</p>
             <p className="font-bold text-[var(--color-bronze)]">{vnd(price)}</p>
             <p className="text-stone-600">Thời gian lành khoảng {heal}</p>
+            <ShopByHole spot={name} />
           </div>
         </div>
       </section>

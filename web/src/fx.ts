@@ -22,7 +22,7 @@ function wake() {
 addEventListener('pointerdown', (e) => { x = e.clientX; y = e.clientY; wake(); }, true);
 ['keydown', 'scroll'].forEach((n) => addEventListener(n, wake, { passive: true }));
 addEventListener('pointermove', (e) => {
-  const card = (e.target as Element).closest?.('article') as HTMLElement | null;
+  const card = (e.target as Element).closest?.('article, li.rounded-3xl') as HTMLElement | null;
   if (!card) return;
   const r = card.getBoundingClientRect();
   card.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -46,7 +46,7 @@ addEventListener('pfh:cart', (e) => {
 
 if (!calm && 'IntersectionObserver' in window) {
   const seen = new IntersectionObserver((list) => list.forEach((i) => { if (i.isIntersecting) { i.target.classList.add('in'); seen.unobserve(i.target); } }), { rootMargin: '0px 0px -40px' });
-  const scan = () => document.querySelectorAll('main article:not(.reveal)').forEach((el) => { el.classList.add('reveal'); seen.observe(el); });
+  const scan = () => document.querySelectorAll('main article:not(.reveal), main li.rounded-3xl:not(.reveal)').forEach((el) => { el.classList.add('reveal'); seen.observe(el); });
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
   scan();
 }

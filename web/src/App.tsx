@@ -1,3 +1,4 @@
+import { Heart, MySet } from './components/Extras';
 import { Trust, HomeSections, Footer, tabFromPath, useRoute } from './components/Sections';
 import { Gallery, Info } from './components/Pages';
 import { TopBar } from './components/TopBar';
@@ -42,7 +43,7 @@ function normalizeSearch(text: string) {
 export default function App() {
   const [activeTab, setActiveTab] = useState<BottomTab>(() => tabFromPath<BottomTab>());
   useRoute(activeTab, setActiveTab);
-  const [limit, setLimit] = useState(8);
+  const [limit, setLimit] = useState(() => (innerWidth < 640 ? 4 : 8));
   const [activeGroup, setActiveGroup] = useState<MenuGroupId>('all');
   const [query, setQuery] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -456,8 +457,9 @@ export default function App() {
                     return (
                       <li
                         key={item.id}
-                        className="flex flex-col overflow-hidden rounded-3xl border border-[var(--color-line)] bg-white shadow-2xs"
+                        className="relative flex flex-col overflow-hidden rounded-3xl border border-[var(--color-line)] bg-white shadow-2xs"
                       >
+                        <Heart id={item.id} />
                         <button
                           type="button"
                           onClick={() => setSelectedItem(item)}
@@ -568,7 +570,7 @@ export default function App() {
 
         {activeTab === 'profile' && <ProfileTab />}
         {activeTab === 'home' && limit < filteredItems.length && <button type="button" className="mx-auto mt-4 block min-h-[44px] rounded-full border border-[#18181b] px-6 text-sm font-semibold" onClick={() => setLimit(limit + 8)}>Xem thêm ({filteredItems.length - limit})</button>}
-        {activeTab === 'home' && <HomeSections />}
+        {activeTab === 'home' && <><MySet /><HomeSections /></>}
         <Footer />
       </main>
 
