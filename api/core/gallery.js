@@ -21,7 +21,7 @@ export async function gallery(req, env, user, headers) {
       const o = await env.GALLERY.get(path.slice(5));
       return o ? new Response(o.body, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=3600' } }) : json({ error: 'NOT_FOUND' }, 404);
     }
-    if (req.method === 'GET') return json({ items: (await env.DB.prepare('SELECT id,key,caption FROM posts ORDER BY id DESC LIMIT 60').all()).results });
+    if (req.method === 'GET') return json({ items: (await env.DB.prepare('SELECT id,key,caption FROM posts WHERE item_id=? ORDER BY id DESC LIMIT 30').bind(new URL(req.url).searchParams.get('item') || '').all()).results });
     const me = await user(req, env);
     if (!me.admin) return json({ error: 'ADMIN_ONLY' }, 403);
     const del = path.match(new RegExp('^/posts/([0-9]+)/delete$'));
@@ -37,7 +37,7 @@ export async function gallery(req, env, user, headers) {
     if (!bytes) return json({ error: 'NOT_JPEG' }, 400);
     const key = crypto.randomUUID() + '.jpg';
     await env.GALLERY.put(key, bytes);
-    await env.DB.prepare('INSERT INTO posts (key,caption,consent_at) VALUES (?,?,?)').bind(key, String(form.get('caption') || '').slice(0, 120), Date.now()).run();
+    await env.DB.prepare('INSERT INTO posts (key,caption,consent_at,item_id) VALUES (?,?,?,?)').bind(key, String(form.get('caption') || '').slice(0, 120), Date.now(), String(form.get('item') || '').slice(0, 60)).run();
     return json({ ok: true });
   } catch (e) {
     const [status, error] = Array.isArray(e) ? e : [500, 'SERVER_ERROR'];

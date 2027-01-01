@@ -29,7 +29,7 @@ export function useOnline() {
   const load = async () => {
     const d = await call('/bookings');
     setAdmin(d.admin);
-    setList(d.bookings.map((r: Row) => ({ code: r.code, name: r.name, phone: r.phone, service: NAMES[SERVICE_IDS.indexOf(r.service_id)] ?? r.service_id, start: new Date(r.start_at).toISOString(), total: r.total, deposit: r.deposit, holdUntil: r.hold_until, status: r.status, flags: JSON.parse(r.health), note: r.note ?? undefined, actual: r.actual ?? undefined })));
+    setList(d.bookings.map((r: Row) => ({ code: r.code, name: r.name, phone: r.phone, service: NAMES[SERVICE_IDS.indexOf(r.service_id)] ?? r.service_id, start: new Date(r.start_at).toISOString(), total: r.total, deposit: r.deposit, holdUntil: r.hold_until, status: r.status, flags: JSON.parse(r.health), address: (r as Row & { address: string }).address, note: r.note ?? undefined, actual: r.actual ?? undefined })));
   };
 
   useEffect(() => {

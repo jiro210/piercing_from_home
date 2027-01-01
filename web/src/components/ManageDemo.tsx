@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 export type Status = 'AWAITING_DEPOSIT' | 'DEPOSIT_PAID' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED' | 'EXPIRED' | 'NEEDS_ADMIN_REVIEW';
-export type Booking = { code: string; name: string; phone: string; service: string; start: string; total: number; deposit: number; holdUntil: number; status: Status; flags: string[]; note?: string; actual?: number };
+export type Booking = { code: string; name: string; phone: string; service: string; start: string; total: number; deposit: number; holdUntil: number; status: Status; flags: string[]; address?: string; note?: string; actual?: number };
 
 const KEY = 'pfh-demo-bookings';
 const LABEL: Record<Status, string> = { AWAITING_DEPOSIT: 'Chờ cọc', DEPOSIT_PAID: 'Đã nhận cọc', CONFIRMED: 'Đã xác nhận', COMPLETED: 'Hoàn tất', CANCELLED: 'Đã hủy', EXPIRED: 'Hết hạn', NEEDS_ADMIN_REVIEW: 'Chờ chủ tiệm xem xét' };
@@ -49,6 +49,7 @@ export function ManageDemo({ list, patch, isAdmin }: { list: Booking[]; patch: (
           <p>{b.service} · {new Date(b.start).toLocaleString('vi-VN')}</p>
           <p>Tạm tính {vnd(b.total)} · Cọc {vnd(b.deposit)}{b.actual !== undefined && ` · Thực thu ${vnd(b.actual)}`}</p>
           {admin && <p>{b.name} · {b.phone}{b.flags.length > 0 && <b className="text-[var(--color-bronze)]"> · Lưu ý: {b.flags.join(', ')}</b>}</p>}
+          {admin && b.address && <p><a className="underline" target="_blank" rel="noopener" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.address.split(' @')[1] ?? b.address)}>{b.address}</a></p>}
           {b.note && <p className="text-stone-600">{b.note}</p>}
           <div className="mt-2 flex flex-wrap gap-2">
             {admin && (b.status === 'NEEDS_ADMIN_REVIEW' || b.status === 'AWAITING_DEPOSIT') && <button type="button" className={btn} onClick={() => patch(b.code, { status: 'DEPOSIT_PAID' })}>Đã nhận cọc</button>}

@@ -1,3 +1,5 @@
+import { travel, geo } from './travel.js';
+import { admin } from './admin.js';
 import { gallery } from './gallery.js';
 import { sepay, notify } from './sepay.js';
 import { community } from './community.js';
@@ -38,6 +40,10 @@ async function route(req, env) {
   if (extra) return extra;
   const stock = await inventory(req, env, pathname, user);
   if (stock) return stock;
+  const edited = await admin(req, env, pathname, user);
+  if (edited) return edited;
+  const trip = await travel(req, env, pathname, user);
+  if (trip) return trip;
   if (!pathname.startsWith('/bookings')) throw [404, 'NOT_FOUND'];
   const me = await user(req, env);
   await db.prepare("UPDATE bookings SET status='EXPIRED' WHERE status='AWAITING_DEPOSIT' AND hold_until < ?").bind(now).run();
@@ -51,7 +57,7 @@ async function route(req, env) {
 
   if (pathname === '/bookings') {
     const s = await db.prepare('SELECT * FROM services WHERE id=? AND active=1').bind(String(body.serviceId)).first();
-    const z = await db.prepare('SELECT * FROM zones WHERE id=? AND active=1').bind(Number(body.zoneId)).first();
+    const z = await geo(env, body.lat, body.lng);
     const start = Date.parse(body.start);
     if (!s || !z || !(start > now) || body.consent !== true) throw [400, 'BAD_INPUT'];
     const hour = new Date(start + 7 * HOUR).getUTCHours(); // giờ Việt Nam

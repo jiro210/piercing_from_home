@@ -1,3 +1,5 @@
+import { Faq } from './components/More';
+import { Circles, Sets, ChatBubble } from './components/Shell';
 import { Heart, MySet } from './components/Extras';
 import { Trust, HomeSections, Footer, tabFromPath, useRoute } from './components/Sections';
 import { Gallery, Info } from './components/Pages';
@@ -53,11 +55,6 @@ export default function App() {
   const catalogRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const hamburgerButtonRef = useRef<HTMLButtonElement>(null);
-
-  const featuredServices = useMemo(
-    () => DEMO_CATALOG.filter((item) => item.featured),
-    []
-  );
 
   const filteredItems = useMemo(() => {
     const q = normalizeSearch(query.trim());
@@ -190,7 +187,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab('checkout')}
-            aria-label="Đi tới tab Thanh toán và xem giỏ hàng"
+            data-cart aria-label="Đi tới tab Thanh toán và xem giỏ hàng"
             className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[var(--color-line)] bg-white px-3.5 text-xs font-semibold text-[#18181B] shadow-2xs transition hover:bg-stone-50 active:scale-95"
           >
             <span className="hidden sm:inline">Giỏ hàng</span>
@@ -212,67 +209,7 @@ export default function App() {
 
 
             {/* Featured Services Section */}
-            <section aria-labelledby="featured-heading">
-              <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-bronze)]">
-                    Gợi ý theo vị trí
-                  </p>
-                  <h2
-                    id="featured-heading"
-                    className="font-display text-2xl font-semibold text-[#18181B] sm:text-3xl"
-                  >
-                    Dịch vụ nổi bật
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsMenuOpen(true)}
-                  className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--color-line)] bg-white px-4 text-xs font-semibold text-[#18181B] hover:bg-stone-50"
-                >
-                  Xem theo nhóm vị trí
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {featuredServices.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setSelectedItem(item)}
-                    className="group overflow-hidden rounded-3xl border border-[var(--color-line)] bg-white text-left shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99]"
-                  >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
-                      <img
-                        src={item.imageUrl}
-                        alt={item.imageAlt}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                      />
-                      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#18181B] backdrop-blur-sm">
-                        {item.positionTag}
-                      </span>
-                    </div>
-                    <div className="p-4">
-                      <h3 className="text-sm font-semibold text-[#18181B]">
-                        {item.name}
-                      </h3>
-                      <p className="mt-1 line-clamp-2 text-xs text-stone-500">
-                        {item.subtitle}
-                      </p>
-                      <div className="mt-3 flex items-center justify-between">
-                        <span className="text-sm font-bold text-[#18181B]">
-                          {formatVnd(item.priceVnd)}
-                        </span>
-                        <span className="text-[11px] font-semibold text-[var(--color-bronze)]">
-                          Xem chi tiết →
-                        </span>
-                      </div>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </section>
+            <Circles onPick={handleSelectGroup} />
 
             {/* Full Catalog Section */}
             <section ref={catalogRef} aria-labelledby="catalog-heading" className="scroll-mt-20">
@@ -570,8 +507,10 @@ export default function App() {
 
         {activeTab === 'profile' && <ProfileTab />}
         {activeTab === 'home' && limit < filteredItems.length && <button type="button" className="mx-auto mt-4 block min-h-[44px] rounded-full border border-[#18181b] px-6 text-sm font-semibold" onClick={() => setLimit(limit + 8)}>Xem thêm ({filteredItems.length - limit})</button>}
-        {activeTab === 'home' && <><MySet /><HomeSections /></>}
+        {activeTab === 'home' && <><Sets /><MySet /></>}
+        {activeTab === 'info' && <><HomeSections /><Faq /></>}
         <Footer />
+        <ChatBubble hide={activeTab === 'messages'} />
       </main>
 
       {/* Fixed Bottom Navigation — exactly 4 items, usable on PC & mobile */}

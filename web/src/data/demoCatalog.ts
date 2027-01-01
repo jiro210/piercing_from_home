@@ -53,7 +53,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       'Trải nghiệm bộ sưu tập dịch vụ xỏ khuyên theo vị trí và khuyên Titanium ASTM F136 được tuyển chọn riêng.',
     imageUrl: '/images/hero-studio-1.jpg',
     imageAlt: 'Bộ khuyên Titanium và vàng trên khay đá travertine trong ánh sáng tự nhiên',
-    ctaLabel: 'Khám phá dịch vụ nổi bật',
+    ctaLabel: 'Xem dịch vụ và giá',
     targetGroup: 'all',
   },
   {

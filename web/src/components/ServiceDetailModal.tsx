@@ -1,3 +1,4 @@
+import { Photos } from './Photos';
 import { CheckCircle2, Clock, MapPin, Plus, X } from 'lucide-react';
 import { formatVnd, type CatalogItem } from '../data/demoCatalog';
 
@@ -49,7 +50,8 @@ export function ServiceDetailModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-7">
+        <div className="flex flex-1 flex-col overflow-y-auto px-5 py-5 sm:px-7 [&>*]:shrink-0">
+          <Photos item={item.id} />
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-[var(--color-bronze-soft)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-bronze)]">
               {item.category === 'service' ? 'Dịch vụ tại nhà' : 'Sản phẩm khuyên & chăm sóc'}

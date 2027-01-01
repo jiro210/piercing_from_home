@@ -32,7 +32,7 @@ addEventListener('pointermove', (e) => {
 addEventListener('pfh:login', () => toast('Đăng nhập thành công 🎉'));
 addEventListener('pfh:cart', (e) => {
   toast(`Đã thêm vào giỏ: ${(e as CustomEvent<string>).detail}`);
-  const cart = document.querySelector('nav[aria-label="Điều hướng chính"] button:nth-child(2)');
+  const cart = document.querySelector('[data-cart]');
   if (!cart || calm) return;
   const to = cart.getBoundingClientRect();
   const dot = document.createElement('i');
