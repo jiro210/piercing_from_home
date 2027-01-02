@@ -1,3 +1,4 @@
+import { AccountReviews } from './Item';
 import { Chat } from './community';
 import { LoginBox } from './online';
 import {
@@ -166,6 +167,7 @@ export function ProfileTab() {
   return (
     <section className="mx-auto max-w-3xl">
       <LoginBox />
+      <AccountReviews />
       <div className="mb-5">
         <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-bronze)]">
           Cá nhân

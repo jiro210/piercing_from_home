@@ -1,3 +1,5 @@
+import { reviews } from './reviews.js';
+import { stripExif } from './gallery.js';
 import { travel, geo } from './travel.js';
 import { admin } from './admin.js';
 import { gallery } from './gallery.js';
@@ -36,6 +38,8 @@ async function route(req, env) {
     };
   }
   if (req.method === 'GET' && pathname === '/payinfo') return { bank: env.PAY_BANK || '', account: env.PAY_ACCOUNT || '', holder: env.PAY_NAME || '' };
+  const rated = await reviews(req, env, pathname, user, stripExif);
+  if (rated) return rated;
   const extra = await community(req, env, pathname, user);
   if (extra) return extra;
   const stock = await inventory(req, env, pathname, user);

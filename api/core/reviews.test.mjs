@@ -1,0 +1,22 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { reviews } from './reviews.js';
+const sql = new DatabaseSync(':memory:');
+sql.exec(`CREATE TABLE bookings (user_id TEXT, service_id TEXT, status TEXT); CREATE TABLE services (id TEXT, name TEXT, price INTEGER);
+CREATE TABLE feedback (id INTEGER PRIMARY KEY, user_id TEXT, name TEXT, rating INTEGER, text TEXT, status TEXT, created_at INTEGER, item_id TEXT);
+CREATE TABLE item_edits (id TEXT PRIMARY KEY, name TEXT, description TEXT, price INTEGER, image_key TEXT);
+INSERT INTO services VALUES ('s','S',1); INSERT INTO bookings VALUES ('a','s','COMPLETED'),('b','s','CONFIRMED');`);
+const stmt = (q, a = []) => ({ bind: (...v) => stmt(q, v), all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => ({ meta: sql.prepare(q).run(...a) }) });
+const env = { DB: { prepare: (q) => stmt(q), batch: async (l) => Promise.all(l.map((s) => s.run())) } };
+const call = (path, who, body, isAdmin) => reviews(new Request('https://x' + path, { method: body ? 'POST' : 'GET', body: body instanceof FormData ? body : body && JSON.stringify(body) }), env, path.split('?')[0], async () => ({ id: who, admin: isAdmin }), () => null).catch((e) => e[0]);
+const review = { item: 's', rating: 5, text: 'ok', name: 'A' };
+test('quyền đánh giá và sửa sản phẩm', async () => {
+  assert.equal(await call('/reviews', 'b', review), 403);
+  assert.deepEqual(await call('/reviews', 'a', review), { ok: true });
+  assert.equal(await call('/reviews', 'a', review), 403);
+  assert.equal(await call('/feedback', 'a', review), 403);
+  assert.equal((await call('/reviews?item=s')).items.length, 0);
+  const form = new FormData(); for (const [k, v] of Object.entries({ id: 's', name: 'Mới', price: '120000' })) form.append(k, v);
+  assert.equal(await call('/admin/item', 'a', form, false), 403);
+});

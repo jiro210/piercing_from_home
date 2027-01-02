@@ -1,3 +1,4 @@
+import { EditItem, ItemReviews } from './Item';
 import { Photos } from './Photos';
 import { CheckCircle2, Clock, MapPin, Plus, X } from 'lucide-react';
 import { formatVnd, type CatalogItem } from '../data/demoCatalog';
@@ -51,7 +52,9 @@ export function ServiceDetailModal({
 
         {/* Body */}
         <div className="flex flex-1 flex-col overflow-y-auto px-5 py-5 sm:px-7 [&>*]:shrink-0">
+          <EditItem item={item} />
           <Photos item={item.id} />
+          <ItemReviews item={item.id} />
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-[var(--color-bronze-soft)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-bronze)]">
               {item.category === 'service' ? 'Dịch vụ tại nhà' : 'Sản phẩm khuyên & chăm sóc'}

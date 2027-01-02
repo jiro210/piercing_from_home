@@ -2,7 +2,6 @@ import { MapFee, TravelSettings, type Geo } from './MapFee';
 import { PriceEditor } from './Prices';
 import { ShopByHole } from './Extras';
 import { Inventory } from './Inventory';
-import { Reviews } from './community';
 import { useState, type FormEvent } from 'react';
 import { DEMO_CATALOG } from '../data/demoCatalog';
 import { DepositDemo } from './DepositDemo';
@@ -132,7 +131,6 @@ export function BookingDemo() {
       {online.admin && <TravelSettings />}
       {online.admin && <PriceEditor />}
       {online.admin && <Inventory done={online.list.filter((b) => b.status === 'COMPLETED').map((b) => b.code)} />}
-      <Reviews signedIn={online.signedIn} admin={online.admin} />
     </div>
   );
 }
