@@ -7,7 +7,8 @@ const CLIENT_ID = '959455903904-r4sbh8pkco5g5p6tbo35b653rq5ui7hr.apps.googleuser
 export const SERVICE_IDS = ['svc-lobe-basic', 'svc-helix', 'svc-conch', 'svc-flat', 'svc-rook', 'svc-daith', 'svc-tragus', 'svc-nose', 'svc-upper-lobe', 'svc-forward-helix', 'svc-industrial', 'svc-septum', 'svc-lip', 'svc-eyebrow', 'svc-navel', 'svc-tongue'];
 const NAMES = ['Dái tai (Lobe)', 'Vành tai (Helix)', 'Lòng tai (Conch)', 'Flat', 'Rook', 'Daith', 'Tragus', 'Cánh mũi (Nostril)', 'Trên dái tai (Upper Lobe)', 'Forward Helix', 'Industrial', 'Septum', 'Môi', 'Chân mày', 'Rốn', 'Lưỡi'];
 const MSG: Record<string, string> = { SLOT_TAKEN: 'Giờ này đã có lịch, hãy chọn giờ khác.', BAD_TOKEN: 'Phiên đăng nhập hết hạn, hãy tải lại trang và đăng nhập lại.', TOO_MANY_HOLDS: 'Bạn đang giữ 2 lịch chưa cọc, hãy hủy bớt.', BAD_PHONE: 'Số điện thoại chưa đúng.' };
-let saved = ''; // chỉ giữ trong bộ nhớ, tải lại trang phải đăng nhập lại
+let saved = (() => { try { return sessionStorage.getItem('pfh-token') ?? ''; } catch { return ''; } })();
+const keep = (t: string) => { saved = t; try { sessionStorage.setItem('pfh-token', t); } catch { /* riêng tư */ } dispatchEvent(new Event('pfh:auth')); };
 
 type Row = { code: string; name: string; phone: string; service_id: string; start_at: number; total: number; deposit: number; hold_until: number; status: Booking['status']; health: string; note: string | null; actual: number | null };
 type Google = { accounts: { id: { initialize(o: object): void; renderButton(el: HTMLElement, o: object): void } } };
@@ -22,6 +23,7 @@ export function useOnline() {
   const call = async (path: string, body?: object) => {
     const res = await fetch(API + path, { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + saved }, body: body && JSON.stringify(body) });
     const data = await res.json();
+    if (data.error === 'BAD_TOKEN') keep('');
     if (!res.ok) throw new Error(data.error);
     return data;
   };
@@ -33,10 +35,16 @@ export function useOnline() {
   };
 
   useEffect(() => {
+    const f = () => { setToken(saved); setError(''); if (saved) load().catch(fail); };
+    addEventListener('pfh:auth', f);
+    return () => removeEventListener('pfh:auth', f);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
     if (saved) { load().catch(fail); return; }
     const start = () => {
       const google = (window as unknown as { google: Google }).google;
-      google.accounts.id.initialize({ client_id: CLIENT_ID, callback: (r: { credential: string }) => { saved = r.credential; window.dispatchEvent(new Event('pfh:login')); setToken(saved); setError(''); load().catch(fail); } });
+      google.accounts.id.initialize({ client_id: CLIENT_ID, callback: (r: { credential: string }) => { keep(r.credential); dispatchEvent(new Event('pfh:login')); } });
       if (box.current) google.accounts.id.renderButton(box.current, { theme: 'outline', size: 'large', locale: 'vi' });
     };
     const script = document.createElement('script');

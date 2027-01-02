@@ -1,1 +1,1 @@
-{ "rewrites": [{ "source": "/(dat-lich|anh-khach|kien-thuc|thanh-toan|nhan-tin|ca-nhan)", "destination": "/index.html" }] }
+{ "rewrites": [{ "source": "/(dat-lich|phoi-tai|anh-khach|kien-thuc|thanh-toan|nhan-tin|ca-nhan)", "destination": "/index.html" }] }

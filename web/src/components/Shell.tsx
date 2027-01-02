@@ -28,6 +28,9 @@ const SETS: [string, string, string[]][] = [
   ['Tối giản', 'Hai vị trí dịu trên tai', ['svc-lobe-basic', 'svc-upper-lobe']],
   ['Phối vành tai', 'Lobe, helix và conch', ['svc-lobe-basic', 'svc-helix', 'svc-conch']],
   ['Cá tính', 'Helix, tragus và khoen', ['svc-helix', 'svc-tragus', 'prd-hoop']],
+  ['Dải vành tai', 'Forward helix, helix và flat', ['svc-forward-helix', 'svc-helix', 'svc-flat']],
+  ['Trong tai', 'Daith, rook và tragus', ['svc-daith', 'svc-rook', 'svc-tragus']],
+  ['Đính đá lấp lánh', 'Lobe, conch, nụ CZ và khoen đá', ['svc-lobe-basic', 'svc-conch', 'prd-stud-cz', 'prd-hoop-stone']],
 ];
 const save = (ids: string[]) => {
   try {

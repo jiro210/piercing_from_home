@@ -206,3 +206,16 @@ section[aria-labelledby="spot-heading"] circle[fill="#18181b"] { stroke: #a16207
 .drawer { margin: 0; height: 100dvh; max-height: 100dvh; width: min(340px, 88vw); background: #f8f6f2; border: 0; padding: 0; }
 .drawer[open] { animation: slide .3s cubic-bezier(.22, 1, .36, 1); } .drawer::backdrop { background: rgb(0 0 0 / .45); }
 @keyframes slide { from { transform: translateX(-100%); } }
+
+:root { --ease: cubic-bezier(.22, 1, .36, 1); --spring: cubic-bezier(.34, 1.56, .64, 1); }
+button, .book-pill, summary { transition: transform .25s var(--spring), box-shadow .25s var(--ease), background-color .2s, border-color .2s; }
+@media (hover: hover) { button:hover:not(:disabled):not(.chat-fab):not(.up) { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(24 24 27 / .12); } header nav a { transition: color .2s, letter-spacing .3s var(--ease); } header nav a:hover { color: #18181b; } .chat-fab:hover { transform: scale(1.1) rotate(-8deg); } }
+button:active:not(:disabled) { transform: scale(.94); }
+.ripple { position: fixed; z-index: 90; width: 12px; height: 12px; margin: -6px; border-radius: 50%; border: 2px solid #a16207; pointer-events: none; animation: ripple .6s var(--ease) forwards; }
+@keyframes ripple { to { transform: scale(5); opacity: 0; } }
+main > * { animation: enter .45s var(--ease) backwards; } @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+header nav .book-pill { display: flex; align-items: center; justify-content: center; align-self: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: linear-gradient(110deg, #18181b 40%, #8c6a2a 50%, #18181b 60%) 0 0 / 250% 100%; color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; animation: shine 3.2s linear infinite, halo 2.4s ease-out infinite; }
+@keyframes shine { to { background-position: -250% 0; } } @keyframes halo { 0% { box-shadow: 0 0 0 0 rgb(161 98 7 / .55); } 70%, 100% { box-shadow: 0 0 0 10px rgb(161 98 7 / 0); } }
+.avatar { width: 44px; height: 44px; flex: none; display: grid; place-items: center; margin-left: auto; margin-right: .5rem; border-radius: 50%; border: 1px solid var(--color-line); background: #fff; font-weight: 700; }
+@media (min-width: 1024px) { .avatar { margin-left: 0; } header > div:first-child > .avatar { order: 3; } }
+@media (prefers-reduced-motion: reduce) { main > *, header nav .book-pill { animation: none !important; } }

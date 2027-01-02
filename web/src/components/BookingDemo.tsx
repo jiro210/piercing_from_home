@@ -105,11 +105,10 @@ export function BookingDemo() {
         <form onSubmit={submit} onChange={() => { setDone(''); }} className="mt-3 grid gap-3 sm:grid-cols-2">
           <input required maxLength={80} name="name" className={field} placeholder="Họ tên" aria-label="Họ tên" />
           <input required name="phone" className={field} type="tel" pattern="0[0-9]{9}" placeholder="Số điện thoại" aria-label="Số điện thoại" />
-          <MapFee onPick={setSpotGeo} />
           <input required name="address" maxLength={200} className={field} placeholder="Địa chỉ" aria-label="Địa chỉ" />
           <input required name="date" className={field} type="date" min={today()} aria-label="Ngày hẹn" />
           <select name="time" className={field} aria-label="Giờ hẹn">{['09:00', '11:00', '14:00', '16:00', '18:00'].map((t) => <option key={t}>{t}</option>)}</select>
-          <fieldset className="text-sm sm:col-span-2">
+          <fieldset className="text-sm sm:col-start-1">
             <legend className="font-semibold">Khai báo an toàn (chọn nếu có)</legend>
             {HEALTH.map((h) => <label key={h} className={check}><input type="checkbox" className={box} checked={flags.includes(h)} onChange={(e) => setFlags(e.target.checked ? [...flags, h] : flags.filter((x) => x !== h))} />{h}</label>)}
             {flags.length > 0 && <p className="text-[var(--color-bronze)]">Chủ tiệm sẽ xem các mục này trước ca xỏ.</p>}
@@ -120,6 +119,7 @@ export function BookingDemo() {
             {minor && <div className="rounded-xl bg-[var(--color-bronze-soft)] p-3"><input required name="guardian" className={field} placeholder="Họ tên người giám hộ" aria-label="Họ tên người giám hộ" /><label className={check}><input required type="checkbox" className={box} />Người giám hộ đồng ý và có mặt khi xỏ</label></div>}
             <label className={check}><input required type="checkbox" className={box} />Tôi đồng ý cho dùng thông tin này để sắp lịch</label>
           </fieldset>
+          <MapFee onPick={setSpotGeo} />
           <p className="text-sm text-stone-600 sm:col-span-2">Hủy trước giờ hẹn từ 24 giờ: hoàn đủ cọc. Dưới 24 giờ: chủ tiệm xem xét. Tiệm hủy: hoàn đủ cọc.</p>
           <p className="text-sm sm:col-span-2">{name} {vnd(price)} + đi lại {vnd(spotGeo?.fee ?? 0)} = <b>{vnd(total)}</b>. Cọc 30%: <b>{vnd(deposit)}</b></p>
           {online.error && <p role="alert" className="text-sm font-semibold text-red-700 sm:col-span-2">{online.error}</p>}

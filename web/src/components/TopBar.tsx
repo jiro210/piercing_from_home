@@ -2,8 +2,8 @@ import { HeaderExtras } from './More';
 import type { MenuGroupId } from '../data/demoCatalog';
 import { PATHS } from './Sections';
 
-type Tab = 'home' | 'booking' | 'gallery' | 'info' | 'profile';
-const items: [Tab, string][] = [['home', 'Trang chủ'], ['booking', 'Đặt lịch'], ['info', 'Kiến thức'], ['profile', 'Tài khoản']];
+type Tab = 'set' | 'messages' | 'home' | 'booking' | 'gallery' | 'info' | 'profile';
+const items: [Tab, string][] = [['home', 'Trang chủ'], ['set', 'Phối tai'], ['booking', 'Đặt lịch'], ['info', 'Kiến thức'], ['messages', 'Tin nhắn']];
 
 export function TopBar({ tab, onTab }: { tab: string; group: MenuGroupId; onTab: (t: Tab) => void; onGroup: (g: MenuGroupId) => void }) {
   return (
@@ -11,7 +11,7 @@ export function TopBar({ tab, onTab }: { tab: string; group: MenuGroupId; onTab:
       {items.map(([id, label]) => (
         <a key={id} href={PATHS[id]} data-book={id === 'booking' || undefined} aria-current={tab === id ? 'page' : undefined}
           onClick={(e) => { e.preventDefault(); onTab(id); }}
-          className={`flex min-h-[44px] items-center border-b-2 text-[13px] ${tab === id ? 'border-[#18181b] font-semibold' : 'border-transparent text-stone-600'}`}>{label}</a>
+          className={id === 'booking' ? 'book-pill' : `flex min-h-[44px] items-center border-b-2 text-[13px] ${tab === id ? 'border-[#18181b] font-semibold' : 'border-transparent text-stone-600'}`}>{label}</a>
       ))}
       <HeaderExtras onHome={() => onTab('home')} onBook={() => onTab('booking')} />
     </nav>

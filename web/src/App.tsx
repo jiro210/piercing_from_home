@@ -1,4 +1,4 @@
-import { Faq } from './components/More';
+import { Faq, Avatar } from './components/More';
 import { Circles, Sets, ChatBubble } from './components/Shell';
 import { Heart, MySet } from './components/Extras';
 import { Trust, HomeSections, Footer, tabFromPath, useRoute } from './components/Sections';
@@ -36,7 +36,7 @@ import {
   type CartEntry,
 } from './components/TabViews';
 
-type BottomTab = 'home' | 'booking' | 'gallery' | 'info' | 'checkout' | 'messages' | 'profile';
+type BottomTab = 'set' | 'home' | 'booking' | 'gallery' | 'info' | 'checkout' | 'messages' | 'profile';
 
 function normalizeSearch(text: string) {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
@@ -184,7 +184,8 @@ export default function App() {
             </button>
           </div>
 
-          <button
+          <Avatar />
+            <button
             type="button"
             onClick={() => setActiveTab('checkout')}
             data-cart aria-label="Đi tới tab Thanh toán và xem giỏ hàng"
@@ -507,7 +508,7 @@ export default function App() {
 
         {activeTab === 'profile' && <ProfileTab />}
         {activeTab === 'home' && limit < filteredItems.length && <button type="button" className="mx-auto mt-4 block min-h-[44px] rounded-full border border-[#18181b] px-6 text-sm font-semibold" onClick={() => setLimit(limit + 8)}>Xem thêm ({filteredItems.length - limit})</button>}
-        {activeTab === 'home' && <><Sets /><MySet /></>}
+        {activeTab === 'set' && <><Sets /><MySet /></>}
         {activeTab === 'info' && <><HomeSections /><Faq /></>}
         <Footer />
         <ChatBubble hide={activeTab === 'messages'} />

@@ -56,3 +56,13 @@ const bar = document.body.appendChild(Object.assign(document.createElement('div'
 const up = document.body.appendChild(Object.assign(document.createElement('button'), { className: 'up', textContent: '↑', type: 'button', ariaLabel: 'Lên đầu trang' }));
 up.onclick = () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
 addEventListener('scroll', () => { bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; up.classList.toggle('show', scrollY > 500); }, { passive: true });
+
+// vòng sóng tại điểm bấm
+addEventListener('pointerdown', (e) => {
+  if (calm || !(e.target as Element).closest('button, a, summary')) return;
+  const r = document.body.appendChild(Object.assign(document.createElement('i'), { className: 'ripple' }));
+  r.style.left = e.clientX + 'px';
+  r.style.top = e.clientY + 'px';
+  setTimeout(() => r.remove(), 600);
+});
+addEventListener('pfh:cart', () => document.querySelector('[data-cart]')?.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-9deg) scale(1.12)' }, { transform: 'rotate(7deg)' }, { transform: 'rotate(0)' }], { duration: 500, delay: 650, easing: 'cubic-bezier(.34,1.56,.64,1)' }));

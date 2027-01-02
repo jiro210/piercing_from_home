@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export const PATHS: Record<string, string> = { home: '/', booking: '/dat-lich', gallery: '/anh-khach', info: '/kien-thuc', checkout: '/thanh-toan', messages: '/nhan-tin', profile: '/ca-nhan' };
+export const PATHS: Record<string, string> = { home: '/', booking: '/dat-lich', set: '/phoi-tai', gallery: '/anh-khach', info: '/kien-thuc', checkout: '/thanh-toan', messages: '/nhan-tin', profile: '/ca-nhan' };
 export const tabFromPath = <T extends string>() => (Object.keys(PATHS).find((k) => PATHS[k] === location.pathname) ?? 'home') as T;
 export function useRoute<T extends string>(tab: T, setTab: (t: T) => void) {
   useEffect(() => { if (PATHS[tab] !== location.pathname) { history.pushState(null, '', PATHS[tab]); scrollTo(0, 0); } }, [tab]);
